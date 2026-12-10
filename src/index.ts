@@ -45,7 +45,7 @@ export default definePlugin({
   // Azure Resource Manager only (read); the Azure CLI, only for its token; and the URLs the user types, if any.
   permissions: { network: [ARM_HOST, 'user'], exec: ['az'] },
   resources: {
-    memoryMb: 20,
+    memoryMb: 35,
     cpu: 'low',
     note: L(
       'The Azure CLI runs about once an hour, for a new token (a second or two of CPU); everything else is a few requests every few minutes.',
