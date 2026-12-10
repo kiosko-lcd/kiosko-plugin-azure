@@ -1,0 +1,116 @@
+{
+ "totalRecords": 9,
+ "count": 9,
+ "data": [
+  {
+   "id": "/subscriptions/00000000-0000-4000-8000-000000000002/resourcegroups/contoso-pre-rg/providers/microsoft.network/applicationgateways/contoso-pre-gateway/providers/Microsoft.AlertsManagement/alerts/00000000-0000-4000-8000-000000000003",
+   "subscriptionId": "00000000-0000-4000-8000-000000000002",
+   "name": "contoso-pre-alert-gateway-backends",
+   "severity": "Sev1",
+   "since": "2026-12-09T18:17:14.1635959Z",
+   "stateful": "true",
+   "signal": "Metric",
+   "service": "Platform",
+   "target": "/subscriptions/00000000-0000-4000-8000-000000000002/resourcegroups/contoso-pre-rg/providers/microsoft.network/applicationgateways/contoso-pre-gateway",
+   "rule": "/subscriptions/00000000-0000-4000-8000-000000000002/resourcegroups/contoso-pre-rg/providers/microsoft.insights/metricalerts/contoso-pre-alert-gateway-backends"
+  },
+  {
+   "id": "/subscriptions/00000000-0000-4000-8000-000000000002/resourcegroups/contoso-pre-rg/providers/microsoft.compute/virtualmachines/contoso-bastion/providers/Microsoft.AlertsManagement/alerts/00000000-0000-4000-8000-000000000004",
+   "subscriptionId": "00000000-0000-4000-8000-000000000002",
+   "name": "alert-resource-health-global",
+   "severity": "Sev4",
+   "since": "2026-12-09T18:37:32.6513085Z",
+   "stateful": "false",
+   "signal": "Log",
+   "service": "Resource Health",
+   "target": "/subscriptions/00000000-0000-4000-8000-000000000002/resourcegroups/contoso-pre-rg/providers/microsoft.compute/virtualmachines/contoso-bastion",
+   "rule": "/subscriptions/00000000-0000-4000-8000-000000000002/resourceGroups/contoso-health-rg/providers/microsoft.insights/activityLogAlerts/alert-resource-health-global"
+  },
+  {
+   "id": "/subscriptions/00000000-0000-4000-8000-000000000002/resourcegroups/contoso-pre-rg/providers/microsoft.compute/virtualmachines/contoso-bastion/providers/Microsoft.AlertsManagement/alerts/00000000-0000-4000-8000-000000000005",
+   "subscriptionId": "00000000-0000-4000-8000-000000000002",
+   "name": "alert-resource-health-global",
+   "severity": "Sev4",
+   "since": "2026-12-09T18:22:32.885812Z",
+   "stateful": "false",
+   "signal": "Log",
+   "service": "Resource Health",
+   "target": "/subscriptions/00000000-0000-4000-8000-000000000002/resourcegroups/contoso-pre-rg/providers/microsoft.compute/virtualmachines/contoso-bastion",
+   "rule": "/subscriptions/00000000-0000-4000-8000-000000000002/resourceGroups/contoso-health-rg/providers/microsoft.insights/activityLogAlerts/alert-resource-health-global"
+  },
+  {
+   "id": "/subscriptions/00000000-0000-4000-8000-000000000002/resourcegroups/contoso-pre-rg/providers/microsoft.compute/virtualmachines/contoso-bastion/providers/Microsoft.AlertsManagement/alerts/00000000-0000-4000-8000-000000000006",
+   "subscriptionId": "00000000-0000-4000-8000-000000000002",
+   "name": "alert-resource-health-global",
+   "severity": "Sev4",
+   "since": "2026-12-09T18:22:32.8852145Z",
+   "stateful": "false",
+   "signal": "Log",
+   "service": "Resource Health",
+   "target": "/subscriptions/00000000-0000-4000-8000-000000000002/resourcegroups/contoso-pre-rg/providers/microsoft.compute/virtualmachines/contoso-bastion",
+   "rule": "/subscriptions/00000000-0000-4000-8000-000000000002/resourceGroups/contoso-health-rg/providers/microsoft.insights/activityLogAlerts/alert-resource-health-global"
+  },
+  {
+   "id": "/subscriptions/00000000-0000-4000-8000-000000000002/resourcegroups/contoso-pre-rg/providers/microsoft.compute/virtualmachines/contoso-bastion/providers/Microsoft.AlertsManagement/alerts/00000000-0000-4000-8000-000000000007",
+   "subscriptionId": "00000000-0000-4000-8000-000000000002",
+   "name": "alert-resource-health-global",
+   "severity": "Sev4",
+   "since": "2026-12-09T06:32:32.9440367Z",
+   "stateful": "false",
+   "signal": "Log",
+   "service": "Resource Health",
+   "target": "/subscriptions/00000000-0000-4000-8000-000000000002/resourcegroups/contoso-pre-rg/providers/microsoft.compute/virtualmachines/contoso-bastion",
+   "rule": "/subscriptions/00000000-0000-4000-8000-000000000002/resourceGroups/contoso-health-rg/providers/microsoft.insights/activityLogAlerts/alert-resource-health-global"
+  },
+  {
+   "id": "/subscriptions/00000000-0000-4000-8000-000000000002/resourcegroups/contoso-pre-rg/providers/microsoft.compute/virtualmachines/contoso-bastion/providers/Microsoft.AlertsManagement/alerts/00000000-0000-4000-8000-000000000008",
+   "subscriptionId": "00000000-0000-4000-8000-000000000002",
+   "name": "alert-resource-health-global",
+   "severity": "Sev4",
+   "since": "2026-12-09T06:32:32.9434785Z",
+   "stateful": "false",
+   "signal": "Log",
+   "service": "Resource Health",
+   "target": "/subscriptions/00000000-0000-4000-8000-000000000002/resourcegroups/contoso-pre-rg/providers/microsoft.compute/virtualmachines/contoso-bastion",
+   "rule": "/subscriptions/00000000-0000-4000-8000-000000000002/resourceGroups/contoso-health-rg/providers/microsoft.insights/activityLogAlerts/alert-resource-health-global"
+  },
+  {
+   "id": "/subscriptions/00000000-0000-4000-8000-000000000002/resourcegroups/contoso-pre-rg/providers/microsoft.compute/virtualmachines/contoso-bastion/providers/Microsoft.AlertsManagement/alerts/00000000-0000-4000-8000-000000000009",
+   "subscriptionId": "00000000-0000-4000-8000-000000000002",
+   "name": "alert-resource-health-global",
+   "severity": "Sev4",
+   "since": "2026-12-09T06:32:32.7431052Z",
+   "stateful": "false",
+   "signal": "Log",
+   "service": "Resource Health",
+   "target": "/subscriptions/00000000-0000-4000-8000-000000000002/resourcegroups/contoso-pre-rg/providers/microsoft.compute/virtualmachines/contoso-bastion",
+   "rule": "/subscriptions/00000000-0000-4000-8000-000000000002/resourceGroups/contoso-health-rg/providers/microsoft.insights/activityLogAlerts/alert-resource-health-global"
+  },
+  {
+   "id": "/subscriptions/00000000-0000-4000-8000-000000000002/resourcegroups/contoso-pre-rg/providers/microsoft.compute/virtualmachines/contoso-bastion/providers/Microsoft.AlertsManagement/alerts/00000000-0000-4000-8000-000000000010",
+   "subscriptionId": "00000000-0000-4000-8000-000000000002",
+   "name": "alert-resource-health-global",
+   "severity": "Sev4",
+   "since": "2026-12-08T18:37:32.9830497Z",
+   "stateful": "false",
+   "signal": "Log",
+   "service": "Resource Health",
+   "target": "/subscriptions/00000000-0000-4000-8000-000000000002/resourcegroups/contoso-pre-rg/providers/microsoft.compute/virtualmachines/contoso-bastion",
+   "rule": "/subscriptions/00000000-0000-4000-8000-000000000002/resourceGroups/contoso-health-rg/providers/microsoft.insights/activityLogAlerts/alert-resource-health-global"
+  },
+  {
+   "id": "/subscriptions/00000000-0000-4000-8000-000000000002/resourcegroups/contoso-pre-rg/providers/microsoft.compute/virtualmachines/contoso-bastion/providers/Microsoft.AlertsManagement/alerts/00000000-0000-4000-8000-000000000011",
+   "subscriptionId": "00000000-0000-4000-8000-000000000002",
+   "name": "alert-resource-health-global",
+   "severity": "Sev4",
+   "since": "2026-12-08T18:22:32.4206719Z",
+   "stateful": "false",
+   "signal": "Log",
+   "service": "Resource Health",
+   "target": "/subscriptions/00000000-0000-4000-8000-000000000002/resourcegroups/contoso-pre-rg/providers/microsoft.compute/virtualmachines/contoso-bastion",
+   "rule": "/subscriptions/00000000-0000-4000-8000-000000000002/resourceGroups/contoso-health-rg/providers/microsoft.insights/activityLogAlerts/alert-resource-health-global"
+  }
+ ],
+ "facets": [],
+ "resultTruncated": "false"
+}

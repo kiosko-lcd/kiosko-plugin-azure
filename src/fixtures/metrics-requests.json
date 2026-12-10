@@ -1,0 +1,47 @@
+{
+ "cost": 14,
+ "timespan": "2026-12-10T04:03:26Z/2026-12-10T04:18:26Z",
+ "interval": "PT5M",
+ "value": [
+  {
+   "id": "/subscriptions/00000000-0000-4000-8000-000000000001/resourceGroups/contoso-pro-rg/providers/Microsoft.App/containerApps/contoso-pro-app-cache/providers/Microsoft.Insights/metrics/Requests",
+   "type": "Microsoft.Insights/metrics",
+   "name": {
+    "value": "Requests",
+    "localizedValue": "Requests"
+   },
+   "displayDescription": "Requests processed",
+   "unit": "Count",
+   "timeseries": [
+    {
+     "metadatavalues": [
+      {
+       "name": {
+        "value": "statuscodecategory",
+        "localizedValue": "statuscodecategory"
+       },
+       "value": "2xx"
+      }
+     ],
+     "data": [
+      {
+       "timeStamp": "2026-12-10T04:03:00Z",
+       "total": 15
+      },
+      {
+       "timeStamp": "2026-12-10T04:08:00Z",
+       "total": 15
+      },
+      {
+       "timeStamp": "2026-12-10T04:13:00Z",
+       "total": 15
+      }
+     ]
+    }
+   ],
+   "errorCode": "Success"
+  }
+ ],
+ "namespace": "Microsoft.App/containerApps",
+ "resourceregion": "westeurope"
+}

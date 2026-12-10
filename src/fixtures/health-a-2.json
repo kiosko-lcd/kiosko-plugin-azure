@@ -1,0 +1,38 @@
+{
+ "value": [
+  {
+   "id": "/subscriptions/00000000-0000-4000-8000-000000000001/resourcegroups/contoso-pro-rg/providers/microsoft.network/applicationgateways/contoso-pro-gateway/providers/Microsoft.ResourceHealth/availabilityStatuses/current",
+   "name": "current",
+   "type": "Microsoft.ResourceHealth/AvailabilityStatuses",
+   "location": "westeurope",
+   "properties": {
+    "availabilityState": "Available",
+    "title": "Available",
+    "summary": "Your Application Gateway is healthy.",
+    "reasonType": "",
+    "category": "Not Applicable",
+    "context": "Not Applicable",
+    "occuredTime": "2026-12-10T02:28:31Z",
+    "reasonChronicity": "Persistent",
+    "reportedTime": "2026-12-10T04:19:20.5822252Z"
+   }
+  },
+  {
+   "id": "/subscriptions/00000000-0000-4000-8000-000000000001/resourcegroups/contoso-pro-rg/providers/microsoft.insights/metricalerts/contoso-pro-alert-gateway-backends/providers/Microsoft.ResourceHealth/availabilityStatuses/current",
+   "name": "current",
+   "type": "Microsoft.ResourceHealth/AvailabilityStatuses",
+   "location": "global",
+   "properties": {
+    "availabilityState": "Unknown",
+    "title": "Unknown",
+    "summary": "This metric rule does not report health state or is in an unknown state.",
+    "reasonType": "Unplanned",
+    "category": "Not Applicable",
+    "context": "Not Applicable",
+    "occuredTime": "2026-12-10T04:19:20.6495568Z",
+    "reasonChronicity": "Transient",
+    "reportedTime": "2026-12-10T04:19:20.6495568Z"
+   }
+  }
+ ]
+}

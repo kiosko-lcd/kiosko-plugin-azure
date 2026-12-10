@@ -1,0 +1,237 @@
+{
+ "cost": 2878,
+ "timespan": "2026-12-09T04:18:29Z/2026-12-10T04:18:29Z",
+ "interval": "PT1H",
+ "value": [
+  {
+   "id": "/subscriptions/00000000-0000-4000-8000-000000000001/resourceGroups/contoso-pro-rg/providers/Microsoft.App/containerApps/contoso-pro-app-etl/providers/Microsoft.Insights/metrics/RestartCount",
+   "type": "Microsoft.Insights/metrics",
+   "name": {
+    "value": "RestartCount",
+    "localizedValue": "Total Replica Restart Count"
+   },
+   "displayDescription": "The cumulative number of times the replica has restarted since it was created.",
+   "unit": "Count",
+   "timeseries": [
+    {
+     "metadatavalues": [],
+     "data": [
+      {
+       "timeStamp": "2026-12-09T04:18:00Z",
+       "maximum": 0
+      },
+      {
+       "timeStamp": "2026-12-09T05:18:00Z",
+       "maximum": 0
+      },
+      {
+       "timeStamp": "2026-12-09T06:18:00Z",
+       "maximum": 0
+      },
+      {
+       "timeStamp": "2026-12-09T07:18:00Z",
+       "maximum": 0
+      },
+      {
+       "timeStamp": "2026-12-09T08:18:00Z",
+       "maximum": 0
+      },
+      {
+       "timeStamp": "2026-12-09T09:18:00Z",
+       "maximum": 0
+      },
+      {
+       "timeStamp": "2026-12-09T10:18:00Z",
+       "maximum": 0
+      },
+      {
+       "timeStamp": "2026-12-09T11:18:00Z",
+       "maximum": 0
+      },
+      {
+       "timeStamp": "2026-12-09T12:18:00Z",
+       "maximum": 0
+      },
+      {
+       "timeStamp": "2026-12-09T13:18:00Z",
+       "maximum": 0
+      },
+      {
+       "timeStamp": "2026-12-09T14:18:00Z",
+       "maximum": 0
+      },
+      {
+       "timeStamp": "2026-12-09T15:18:00Z",
+       "maximum": 0
+      },
+      {
+       "timeStamp": "2026-12-09T16:18:00Z",
+       "maximum": 0
+      },
+      {
+       "timeStamp": "2026-12-09T17:18:00Z",
+       "maximum": 0
+      },
+      {
+       "timeStamp": "2026-12-09T18:18:00Z",
+       "maximum": 0
+      },
+      {
+       "timeStamp": "2026-12-09T19:18:00Z",
+       "maximum": 0
+      },
+      {
+       "timeStamp": "2026-12-09T20:18:00Z",
+       "maximum": 0
+      },
+      {
+       "timeStamp": "2026-12-09T21:18:00Z",
+       "maximum": 0
+      },
+      {
+       "timeStamp": "2026-12-09T22:18:00Z",
+       "maximum": 0
+      },
+      {
+       "timeStamp": "2026-12-09T23:18:00Z",
+       "maximum": 0
+      },
+      {
+       "timeStamp": "2026-12-10T00:18:00Z",
+       "maximum": 0
+      },
+      {
+       "timeStamp": "2026-12-10T01:18:00Z",
+       "maximum": 0
+      },
+      {
+       "timeStamp": "2026-12-10T02:18:00Z",
+       "maximum": 1
+      },
+      {
+       "timeStamp": "2026-12-10T03:18:00Z",
+       "maximum": 0
+      }
+     ]
+    }
+   ],
+   "errorCode": "Success"
+  },
+  {
+   "id": "/subscriptions/00000000-0000-4000-8000-000000000001/resourceGroups/contoso-pro-rg/providers/Microsoft.App/containerApps/contoso-pro-app-etl/providers/Microsoft.Insights/metrics/Replicas",
+   "type": "Microsoft.Insights/metrics",
+   "name": {
+    "value": "Replicas",
+    "localizedValue": "Replica Count"
+   },
+   "displayDescription": "Number of replicas count of container app",
+   "unit": "Count",
+   "timeseries": [
+    {
+     "metadatavalues": [],
+     "data": [
+      {
+       "timeStamp": "2026-12-09T04:18:00Z",
+       "maximum": 1
+      },
+      {
+       "timeStamp": "2026-12-09T05:18:00Z",
+       "maximum": 1
+      },
+      {
+       "timeStamp": "2026-12-09T06:18:00Z",
+       "maximum": 1
+      },
+      {
+       "timeStamp": "2026-12-09T07:18:00Z",
+       "maximum": 1
+      },
+      {
+       "timeStamp": "2026-12-09T08:18:00Z",
+       "maximum": 1
+      },
+      {
+       "timeStamp": "2026-12-09T09:18:00Z",
+       "maximum": 1
+      },
+      {
+       "timeStamp": "2026-12-09T10:18:00Z",
+       "maximum": 1
+      },
+      {
+       "timeStamp": "2026-12-09T11:18:00Z",
+       "maximum": 1
+      },
+      {
+       "timeStamp": "2026-12-09T12:18:00Z",
+       "maximum": 1
+      },
+      {
+       "timeStamp": "2026-12-09T13:18:00Z",
+       "maximum": 1
+      },
+      {
+       "timeStamp": "2026-12-09T14:18:00Z",
+       "maximum": 1
+      },
+      {
+       "timeStamp": "2026-12-09T15:18:00Z",
+       "maximum": 1
+      },
+      {
+       "timeStamp": "2026-12-09T16:18:00Z",
+       "maximum": 1
+      },
+      {
+       "timeStamp": "2026-12-09T17:18:00Z",
+       "maximum": 1
+      },
+      {
+       "timeStamp": "2026-12-09T18:18:00Z",
+       "maximum": 1
+      },
+      {
+       "timeStamp": "2026-12-09T19:18:00Z",
+       "maximum": 1
+      },
+      {
+       "timeStamp": "2026-12-09T20:18:00Z",
+       "maximum": 1
+      },
+      {
+       "timeStamp": "2026-12-09T21:18:00Z",
+       "maximum": 1
+      },
+      {
+       "timeStamp": "2026-12-09T22:18:00Z",
+       "maximum": 1
+      },
+      {
+       "timeStamp": "2026-12-09T23:18:00Z",
+       "maximum": 1
+      },
+      {
+       "timeStamp": "2026-12-10T00:18:00Z",
+       "maximum": 1
+      },
+      {
+       "timeStamp": "2026-12-10T01:18:00Z",
+       "maximum": 1
+      },
+      {
+       "timeStamp": "2026-12-10T02:18:00Z",
+       "maximum": 1
+      },
+      {
+       "timeStamp": "2026-12-10T03:18:00Z",
+       "maximum": 1
+      }
+     ]
+    }
+   ],
+   "errorCode": "Success"
+  }
+ ],
+ "namespace": "Microsoft.App/containerApps",
+ "resourceregion": "westeurope"
+}

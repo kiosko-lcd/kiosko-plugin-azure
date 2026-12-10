@@ -1,0 +1,38 @@
+{
+ "value": [
+  {
+   "id": "/subscriptions/00000000-0000-4000-8000-000000000002/resourceGroups/CONTOSO-PRE-RG/providers/Microsoft.Compute/virtualMachines/contoso-bastion/providers/Microsoft.ResourceHealth/availabilityStatuses/current",
+   "name": "current",
+   "type": "Microsoft.ResourceHealth/AvailabilityStatuses",
+   "location": "westeurope",
+   "properties": {
+    "availabilityState": "Unavailable",
+    "title": "Stopped and deallocated",
+    "summary": "This virtual machine is stopped and deallocated as requested by an authorized user or process.",
+    "reasonType": "Customer Initiated",
+    "category": "Not Applicable",
+    "context": "Not Applicable",
+    "occuredTime": "2026-12-10T04:19:23.8334329Z",
+    "reasonChronicity": "Transient",
+    "reportedTime": "2026-12-10T04:19:23.8334329Z"
+   }
+  },
+  {
+   "id": "/subscriptions/00000000-0000-4000-8000-000000000002/resourcegroups/contoso-pre-rg/providers/microsoft.insights/metricalerts/contoso-pre-alert-gateway-backends/providers/Microsoft.ResourceHealth/availabilityStatuses/current",
+   "name": "current",
+   "type": "Microsoft.ResourceHealth/AvailabilityStatuses",
+   "location": "global",
+   "properties": {
+    "availabilityState": "Unknown",
+    "title": "Unknown",
+    "summary": "This metric rule does not report health state or is in an unknown state.",
+    "reasonType": "Unplanned",
+    "category": "Not Applicable",
+    "context": "Not Applicable",
+    "occuredTime": "2026-12-10T04:19:24.1770962Z",
+    "reasonChronicity": "Transient",
+    "reportedTime": "2026-12-10T04:19:24.1770962Z"
+   }
+  }
+ ]
+}

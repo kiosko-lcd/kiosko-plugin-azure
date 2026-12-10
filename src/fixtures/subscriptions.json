@@ -1,0 +1,16 @@
+{
+ "value": [
+  {
+   "id": "/subscriptions/00000000-0000-4000-8000-000000000001",
+   "subscriptionId": "00000000-0000-4000-8000-000000000001",
+   "displayName": "Contoso Production",
+   "state": "Enabled"
+  },
+  {
+   "id": "/subscriptions/00000000-0000-4000-8000-000000000002",
+   "subscriptionId": "00000000-0000-4000-8000-000000000002",
+   "displayName": "Contoso Preproduction",
+   "state": "Enabled"
+  }
+ ]
+}

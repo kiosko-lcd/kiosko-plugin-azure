@@ -1,0 +1,107 @@
+{
+ "value": [
+  {
+   "id": "/subscriptions/00000000-0000-4000-8000-000000000002/resourcegroups/contoso-pre-rg/providers/microsoft.cache/redis/contoso-pre-registry/providers/Microsoft.ResourceHealth/availabilityStatuses/current",
+   "name": "current",
+   "type": "Microsoft.ResourceHealth/AvailabilityStatuses",
+   "location": "westeurope",
+   "properties": {
+    "availabilityState": "Available",
+    "title": "Available",
+    "summary": "There aren't any known Azure platform problems affecting this Redis Cache.",
+    "reasonType": "",
+    "category": "Not Applicable",
+    "context": "Not Applicable",
+    "occuredTime": "2026-11-10T00:00:00Z",
+    "reasonChronicity": "Persistent",
+    "reportedTime": "2026-12-10T04:19:21.9892632Z"
+   }
+  },
+  {
+   "id": "/subscriptions/00000000-0000-4000-8000-000000000002/resourcegroups/contoso-pre-rg/providers/microsoft.network/applicationgateways/contoso-pre-gateway/providers/Microsoft.ResourceHealth/availabilityStatuses/current",
+   "name": "current",
+   "type": "Microsoft.ResourceHealth/AvailabilityStatuses",
+   "location": "westeurope",
+   "properties": {
+    "availabilityState": "Available",
+    "title": "Available",
+    "summary": "Your Application Gateway is healthy.",
+    "reasonType": "",
+    "category": "Not Applicable",
+    "context": "Not Applicable",
+    "occuredTime": "2026-11-10T00:00:00Z",
+    "reasonChronicity": "Persistent",
+    "reportedTime": "2026-12-10T04:19:21.9838079Z"
+   }
+  },
+  {
+   "id": "/subscriptions/00000000-0000-4000-8000-000000000002/resourcegroups/contoso-pre-rg/providers/microsoft.storage/storageaccounts/contosoprestate/providers/Microsoft.ResourceHealth/availabilityStatuses/current",
+   "name": "current",
+   "type": "Microsoft.ResourceHealth/AvailabilityStatuses",
+   "location": "westeurope",
+   "properties": {
+    "availabilityState": "Available",
+    "title": "Available",
+    "summary": "There aren't any known Azure platform problems affecting this storage account.",
+    "reasonType": "",
+    "category": "Not Applicable",
+    "context": "Not Applicable",
+    "occuredTime": "2026-11-10T00:00:00Z",
+    "reasonChronicity": "Persistent",
+    "reportedTime": "2026-12-10T04:19:21.6020928Z"
+   }
+  },
+  {
+   "id": "/subscriptions/00000000-0000-4000-8000-000000000002/resourcegroups/contoso-pre-rg/providers/microsoft.storage/storageaccounts/contosoprestorage/providers/Microsoft.ResourceHealth/availabilityStatuses/current",
+   "name": "current",
+   "type": "Microsoft.ResourceHealth/AvailabilityStatuses",
+   "location": "westeurope",
+   "properties": {
+    "availabilityState": "Available",
+    "title": "Available",
+    "summary": "There aren't any known Azure platform problems affecting this storage account.",
+    "reasonType": "",
+    "category": "Not Applicable",
+    "context": "Not Applicable",
+    "occuredTime": "2026-11-10T00:00:00Z",
+    "reasonChronicity": "Persistent",
+    "reportedTime": "2026-12-10T04:19:21.6020928Z"
+   }
+  },
+  {
+   "id": "/subscriptions/00000000-0000-4000-8000-000000000002/resourcegroups/contoso-pre-rg/providers/microsoft.keyvault/vaults/contoso-pre-vault/providers/Microsoft.ResourceHealth/availabilityStatuses/current",
+   "name": "current",
+   "type": "Microsoft.ResourceHealth/AvailabilityStatuses",
+   "location": "westeurope",
+   "properties": {
+    "availabilityState": "Available",
+    "title": "Available",
+    "summary": "There aren't any known Azure platform problems affecting this key vault.",
+    "reasonType": "",
+    "category": "Not Applicable",
+    "context": "Not Applicable",
+    "occuredTime": "2026-11-16T12:36:55Z",
+    "reasonChronicity": "Persistent",
+    "reportedTime": "2026-12-10T04:19:22.6675877Z"
+   }
+  },
+  {
+   "id": "/subscriptions/00000000-0000-4000-8000-000000000002/resourcegroups/contoso-pre-rg/providers/microsoft.operationalinsights/workspaces/contoso-pre-logs/providers/Microsoft.ResourceHealth/availabilityStatuses/current",
+   "name": "current",
+   "type": "Microsoft.ResourceHealth/AvailabilityStatuses",
+   "location": "westeurope",
+   "properties": {
+    "availabilityState": "Available",
+    "title": "Available",
+    "summary": "No workspace issues detected.",
+    "reasonType": "",
+    "category": "Not Applicable",
+    "context": "Not Applicable",
+    "occuredTime": "2026-11-10T00:00:00Z",
+    "reasonChronicity": "Persistent",
+    "reportedTime": "2026-12-10T04:19:21.9560358Z"
+   }
+  }
+ ],
+ "nextLink": "https://management.azure.com/subscriptions/00000000-0000-4000-8000-000000000002/resourceGroups/contoso-pre-rg/providers/Microsoft.ResourceHealth/availabilityStatuses?api-version=2022-10-01&%24top=30&%24skiptoken=page2"
+}

@@ -1,0 +1,69 @@
+{
+ "cost": 28,
+ "timespan": "2026-12-10T04:03:27Z/2026-12-10T04:18:27Z",
+ "interval": "PT5M",
+ "value": [
+  {
+   "id": "/subscriptions/00000000-0000-4000-8000-000000000001/resourceGroups/contoso-pro-rg/providers/Microsoft.App/containerApps/contoso-pro-app-cache/providers/Microsoft.Insights/metrics/RestartCount",
+   "type": "Microsoft.Insights/metrics",
+   "name": {
+    "value": "RestartCount",
+    "localizedValue": "Total Replica Restart Count"
+   },
+   "displayDescription": "The cumulative number of times the replica has restarted since it was created.",
+   "unit": "Count",
+   "timeseries": [
+    {
+     "metadatavalues": [],
+     "data": [
+      {
+       "timeStamp": "2026-12-10T04:03:00Z",
+       "maximum": 0
+      },
+      {
+       "timeStamp": "2026-12-10T04:08:00Z",
+       "maximum": 0
+      },
+      {
+       "timeStamp": "2026-12-10T04:13:00Z",
+       "maximum": 0
+      }
+     ]
+    }
+   ],
+   "errorCode": "Success"
+  },
+  {
+   "id": "/subscriptions/00000000-0000-4000-8000-000000000001/resourceGroups/contoso-pro-rg/providers/Microsoft.App/containerApps/contoso-pro-app-cache/providers/Microsoft.Insights/metrics/Replicas",
+   "type": "Microsoft.Insights/metrics",
+   "name": {
+    "value": "Replicas",
+    "localizedValue": "Replica Count"
+   },
+   "displayDescription": "Number of replicas count of container app",
+   "unit": "Count",
+   "timeseries": [
+    {
+     "metadatavalues": [],
+     "data": [
+      {
+       "timeStamp": "2026-12-10T04:03:00Z",
+       "maximum": 1
+      },
+      {
+       "timeStamp": "2026-12-10T04:08:00Z",
+       "maximum": 1
+      },
+      {
+       "timeStamp": "2026-12-10T04:13:00Z",
+       "maximum": 1
+      }
+     ]
+    }
+   ],
+   "errorCode": "Success"
+  }
+ ],
+ "namespace": "Microsoft.App/containerApps",
+ "resourceregion": "westeurope"
+}

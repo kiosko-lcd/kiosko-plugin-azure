@@ -1,0 +1,131 @@
+{
+ "cost": 1439,
+ "timespan": "2026-12-09T04:18:26Z/2026-12-10T04:18:26Z",
+ "interval": "PT1H",
+ "value": [
+  {
+   "id": "/subscriptions/00000000-0000-4000-8000-000000000001/resourceGroups/contoso-pro-rg/providers/Microsoft.App/containerApps/contoso-pro-app-cache/providers/Microsoft.Insights/metrics/Requests",
+   "type": "Microsoft.Insights/metrics",
+   "name": {
+    "value": "Requests",
+    "localizedValue": "Requests"
+   },
+   "displayDescription": "Requests processed",
+   "unit": "Count",
+   "timeseries": [
+    {
+     "metadatavalues": [
+      {
+       "name": {
+        "value": "statuscodecategory",
+        "localizedValue": "statuscodecategory"
+       },
+       "value": "2xx"
+      }
+     ],
+     "data": [
+      {
+       "timeStamp": "2026-12-09T04:18:00Z",
+       "total": 180
+      },
+      {
+       "timeStamp": "2026-12-09T05:18:00Z",
+       "total": 180
+      },
+      {
+       "timeStamp": "2026-12-09T06:18:00Z",
+       "total": 177
+      },
+      {
+       "timeStamp": "2026-12-09T07:18:00Z",
+       "total": 181
+      },
+      {
+       "timeStamp": "2026-12-09T08:18:00Z",
+       "total": 180
+      },
+      {
+       "timeStamp": "2026-12-09T09:18:00Z",
+       "total": 180
+      },
+      {
+       "timeStamp": "2026-12-09T10:18:00Z",
+       "total": 180
+      },
+      {
+       "timeStamp": "2026-12-09T11:18:00Z",
+       "total": 179
+      },
+      {
+       "timeStamp": "2026-12-09T12:18:00Z",
+       "total": 181
+      },
+      {
+       "timeStamp": "2026-12-09T13:18:00Z",
+       "total": 178
+      },
+      {
+       "timeStamp": "2026-12-09T14:18:00Z",
+       "total": 181
+      },
+      {
+       "timeStamp": "2026-12-09T15:18:00Z",
+       "total": 179
+      },
+      {
+       "timeStamp": "2026-12-09T16:18:00Z",
+       "total": 180
+      },
+      {
+       "timeStamp": "2026-12-09T17:18:00Z",
+       "total": 180
+      },
+      {
+       "timeStamp": "2026-12-09T18:18:00Z",
+       "total": 180
+      },
+      {
+       "timeStamp": "2026-12-09T19:18:00Z",
+       "total": 180
+      },
+      {
+       "timeStamp": "2026-12-09T20:18:00Z",
+       "total": 180
+      },
+      {
+       "timeStamp": "2026-12-09T21:18:00Z",
+       "total": 174
+      },
+      {
+       "timeStamp": "2026-12-09T22:18:00Z",
+       "total": 180
+      },
+      {
+       "timeStamp": "2026-12-09T23:18:00Z",
+       "total": 180
+      },
+      {
+       "timeStamp": "2026-12-10T00:18:00Z",
+       "total": 180
+      },
+      {
+       "timeStamp": "2026-12-10T01:18:00Z",
+       "total": 180
+      },
+      {
+       "timeStamp": "2026-12-10T02:18:00Z",
+       "total": 180
+      },
+      {
+       "timeStamp": "2026-12-10T03:18:00Z",
+       "total": 180
+      }
+     ]
+    }
+   ],
+   "errorCode": "Success"
+  }
+ ],
+ "namespace": "Microsoft.App/containerApps",
+ "resourceregion": "westeurope"
+}

@@ -1,0 +1,69 @@
+{
+ "cost": 28,
+ "timespan": "2026-12-10T04:03:30Z/2026-12-10T04:18:30Z",
+ "interval": "PT5M",
+ "value": [
+  {
+   "id": "/subscriptions/00000000-0000-4000-8000-000000000001/resourceGroups/contoso-pro-rg/providers/Microsoft.Cache/Redis/contoso-pro-registry/providers/Microsoft.Insights/metrics/serverLoad",
+   "type": "Microsoft.Insights/metrics",
+   "name": {
+    "value": "serverLoad",
+    "localizedValue": "Server Load"
+   },
+   "displayDescription": "The percentage of cycles in which the Redis server is busy processing and not waiting idle for messages. For more details, see https://aka.ms/redis/metrics.",
+   "unit": "Percent",
+   "timeseries": [
+    {
+     "metadatavalues": [],
+     "data": [
+      {
+       "timeStamp": "2026-12-10T04:03:00Z",
+       "maximum": 1
+      },
+      {
+       "timeStamp": "2026-12-10T04:08:00Z",
+       "maximum": 1
+      },
+      {
+       "timeStamp": "2026-12-10T04:13:00Z",
+       "maximum": 1
+      }
+     ]
+    }
+   ],
+   "errorCode": "Success"
+  },
+  {
+   "id": "/subscriptions/00000000-0000-4000-8000-000000000001/resourceGroups/contoso-pro-rg/providers/Microsoft.Cache/Redis/contoso-pro-registry/providers/Microsoft.Insights/metrics/usedmemorypercentage",
+   "type": "Microsoft.Insights/metrics",
+   "name": {
+    "value": "usedmemorypercentage",
+    "localizedValue": "Used Memory Percentage"
+   },
+   "displayDescription": "The percentage of cache memory used for key/value pairs. For more details, see https://aka.ms/redis/metrics.",
+   "unit": "Percent",
+   "timeseries": [
+    {
+     "metadatavalues": [],
+     "data": [
+      {
+       "timeStamp": "2026-12-10T04:03:00Z",
+       "maximum": 40
+      },
+      {
+       "timeStamp": "2026-12-10T04:08:00Z",
+       "maximum": 40
+      },
+      {
+       "timeStamp": "2026-12-10T04:13:00Z",
+       "maximum": 40
+      }
+     ]
+    }
+   ],
+   "errorCode": "Success"
+  }
+ ],
+ "namespace": "Microsoft.Cache/Redis",
+ "resourceregion": "westeurope"
+}

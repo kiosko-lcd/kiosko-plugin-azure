@@ -1,0 +1,18 @@
+{
+ "value": [
+  {
+   "id": "/subscriptions/00000000-0000-4000-8000-000000000001/resourceGroups/contoso-pro-rg/providers/Microsoft.App/containerApps/contoso-pro-app-cache/revisions/contoso-pro-app-cache--0000007",
+   "name": "contoso-pro-app-cache--0000007",
+   "type": "Microsoft.App/containerapps/revisions",
+   "properties": {
+    "createdTime": "2026-11-24T17:35:30+00:00",
+    "active": true,
+    "replicas": 1,
+    "trafficWeight": 100,
+    "healthState": "Healthy",
+    "provisioningState": "Provisioned",
+    "runningState": "RunningAtMaxScale"
+   }
+  }
+ ]
+}

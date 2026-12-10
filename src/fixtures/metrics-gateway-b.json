@@ -1,0 +1,108 @@
+{
+ "cost": 84,
+ "timespan": "2026-12-10T04:03:29Z/2026-12-10T04:18:29Z",
+ "interval": "PT5M",
+ "value": [
+  {
+   "id": "/subscriptions/00000000-0000-4000-8000-000000000002/resourceGroups/contoso-pre-rg/providers/Microsoft.Network/applicationGateways/contoso-pre-gateway/providers/Microsoft.Insights/metrics/UnhealthyHostCount",
+   "type": "Microsoft.Insights/metrics",
+   "name": {
+    "value": "UnhealthyHostCount",
+    "localizedValue": "Unhealthy Host Count"
+   },
+   "displayDescription": "Number of unhealthy backend hosts",
+   "unit": "Count",
+   "timeseries": [
+    {
+     "metadatavalues": [],
+     "data": [
+      {
+       "timeStamp": "2026-12-10T04:03:00Z",
+       "total": 60,
+       "maximum": 1
+      },
+      {
+       "timeStamp": "2026-12-10T04:08:00Z",
+       "total": 60,
+       "maximum": 1
+      },
+      {
+       "timeStamp": "2026-12-10T04:13:00Z",
+       "total": 60,
+       "maximum": 1
+      }
+     ]
+    }
+   ],
+   "errorCode": "Success"
+  },
+  {
+   "id": "/subscriptions/00000000-0000-4000-8000-000000000002/resourceGroups/contoso-pre-rg/providers/Microsoft.Network/applicationGateways/contoso-pre-gateway/providers/Microsoft.Insights/metrics/HealthyHostCount",
+   "type": "Microsoft.Insights/metrics",
+   "name": {
+    "value": "HealthyHostCount",
+    "localizedValue": "Healthy Host Count"
+   },
+   "displayDescription": "Number of healthy backend hosts",
+   "unit": "Count",
+   "timeseries": [
+    {
+     "metadatavalues": [],
+     "data": [
+      {
+       "timeStamp": "2026-12-10T04:03:00Z",
+       "total": 0,
+       "maximum": 0
+      },
+      {
+       "timeStamp": "2026-12-10T04:08:00Z",
+       "total": 0,
+       "maximum": 0
+      },
+      {
+       "timeStamp": "2026-12-10T04:13:00Z",
+       "total": 0,
+       "maximum": 0
+      }
+     ]
+    }
+   ],
+   "errorCode": "Success"
+  },
+  {
+   "id": "/subscriptions/00000000-0000-4000-8000-000000000002/resourceGroups/contoso-pre-rg/providers/Microsoft.Network/applicationGateways/contoso-pre-gateway/providers/Microsoft.Insights/metrics/FailedRequests",
+   "type": "Microsoft.Insights/metrics",
+   "name": {
+    "value": "FailedRequests",
+    "localizedValue": "Failed Requests"
+   },
+   "displayDescription": "Count of failed requests that Application Gateway has served",
+   "unit": "Count",
+   "timeseries": [
+    {
+     "metadatavalues": [],
+     "data": [
+      {
+       "timeStamp": "2026-12-10T04:03:00Z",
+       "total": 0,
+       "maximum": 0
+      },
+      {
+       "timeStamp": "2026-12-10T04:08:00Z",
+       "total": 0,
+       "maximum": 0
+      },
+      {
+       "timeStamp": "2026-12-10T04:13:00Z",
+       "total": 0,
+       "maximum": 0
+      }
+     ]
+    }
+   ],
+   "errorCode": "Success"
+  }
+ ],
+ "namespace": "Microsoft.Network/applicationGateways",
+ "resourceregion": "westeurope"
+}
