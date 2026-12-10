@@ -1,0 +1,85 @@
+{
+  "name": "kiosko-plugin-azure",
+  "version": "0.1.0",
+  "description": "Is everything all right in Azure? A traffic light per environment (production, pre-production…) that says so from across the room, with the one to three things that are wrong: a container app throwing 5xx errors or restarting, a revision that isn't healthy, fewer replicas than it should have, an application gateway with unhealthy backends, a Redis cache near its limit, a resource that Azure's Resource Health reports down, the Azure Monitor alerts that are firing, and your own URLs. Read only, with the Azure CLI's sign-in (az), no key to type; an alert on any panel when production goes red, and when it recovers.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Loksly <info@kioskolcd.dev> (https://kioskolcd.dev)",
+  "keywords": [
+    "kiosko",
+    "kiosko-plugin",
+    "lcd",
+    "widgets",
+    "dev",
+    "azure",
+    "azure-cli",
+    "cloud",
+    "monitoring",
+    "status",
+    "health",
+    "container-apps",
+    "application-gateway",
+    "redis",
+    "alerts",
+    "devops"
+  ],
+  "homepage": "https://github.com/kiosko-lcd/kiosko-plugin-azure#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kiosko-lcd/kiosko-plugin-azure.git"
+  },
+  "bugs": {
+    "url": "https://github.com/kiosko-lcd/kiosko-plugin-azure/issues"
+  },
+  "exports": {
+    ".": {
+      "source": "./src/index.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "kiosko": {
+    "plugin": "./dist/index.js",
+    "id": "azure",
+    "sdk": "^0.2.24",
+    "requires": [
+      "source-deps"
+    ],
+    "languages": [
+      "en",
+      "es",
+      "de",
+      "zh-Hant",
+      "zh-Hans"
+    ],
+    "manifest": "./kiosko-manifest.json"
+  },
+  "files": [
+    "dist",
+    "docs",
+    "kiosko-manifest.json",
+    "README.md",
+    "NOTICE",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --conditions=source --test \"src/**/*.test.ts\"",
+    "check": "tsc -p tsconfig.json",
+    "prepublishOnly": "npm run build"
+  },
+  "peerDependencies": {
+    "@kiosko/sdk": "^0.2.24"
+  },
+  "devDependencies": {
+    "@kiosko/sdk": "^0.2.29",
+    "@loksly/lcd-canvas-kit": "^0.2.0",
+    "@napi-rs/canvas": "^1.0.10",
+    "@types/node": "^24.0.0",
+    "dejavu-fonts-ttf": "^2.37.3",
+    "esbuild": "^0.25.0",
+    "typescript": "^5.9.3"
+  }
+}
