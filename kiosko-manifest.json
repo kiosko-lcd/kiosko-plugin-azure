@@ -1,0 +1,1337 @@
+{
+  "manifest": 1,
+  "id": "azure",
+  "package": "kiosko-plugin-azure",
+  "name": {
+    "en": "Azure",
+    "es": "Azure",
+    "de": "Azure",
+    "zh-Hans": "Azure",
+    "zh-Hant": "Azure"
+  },
+  "version": "0.1.0",
+  "description": {
+    "en": "Is everything all right in Azure? A traffic light per environment (production, pre-production…) that reads from across the room, with the one to three things that are wrong: a container app with 5xx errors or restarts, an unhealthy revision, missing replicas, an application gateway with backends down, a Redis cache near its limit, a resource Resource Health reports unavailable, Azure Monitor alerts firing and your own URLs. Read only, with the Azure CLI’s sign-in (az login), no key to type. And an alert on every screen when production goes down, and when it recovers.",
+    "es": "¿Está todo bien en Azure? Un semáforo por entorno (producción, preproducción…) que se lee desde lejos, con las una a tres cosas que fallan: una container app con errores 5xx o reinicios, una revisión que no está sana, réplicas que faltan, un application gateway con backends caídos, una caché Redis al límite, un recurso que Resource Health da por no disponible, alertas de Azure Monitor disparadas y tus propias URL. Solo lectura, con la sesión de Azure CLI (az login), sin claves que escribir. Y un aviso en todas las pantallas cuando producción cae, y cuando se recupera.",
+    "de": "Ist in Azure alles in Ordnung? Eine Ampel pro Umgebung (Produktion, Vorproduktion …), die man von Weitem liest, mit den ein bis drei Dingen, die nicht stimmen: eine Container App mit 5xx-Fehlern oder Neustarts, eine ungesunde Revision, fehlende Replikate, ein Application Gateway mit ausgefallenen Backends, ein Redis-Cache am Limit, eine Ressource, die Resource Health als nicht verfügbar meldet, ausgelöste Azure-Monitor-Alarme und deine eigenen URLs. Nur lesend, mit der Anmeldung der Azure CLI (az login), ohne Schlüssel. Und ein Hinweis auf jedem Bildschirm, wenn die Produktion ausfällt und wenn sie sich erholt.",
+    "zh-Hans": "Azure 一切正常吗？每个环境（生产、预生产…）一个远处也能看清的指示灯，并列出出问题的一到三件事：容器应用出现 5xx 错误或重启、修订版不正常、副本不足、应用程序网关后端异常、Redis 缓存接近上限、资源运行状况报告不可用的资源、已触发的 Azure Monitor 警报，以及你自己的网址。只读，使用 Azure CLI 的登录（az login），无需输入密钥。生产环境故障和恢复时，会在所有屏幕上提醒。",
+    "zh-Hant": "Azure 一切正常嗎？每個環境（正式、預備…）一個遠處也能看清的指示燈，並列出出問題的一到三件事：容器應用程式出現 5xx 錯誤或重啟、修訂版不正常、副本不足、應用程式閘道後端異常、Redis 快取接近上限、資源健康狀態回報無法使用的資源、已觸發的 Azure Monitor 警報，以及你自己的網址。唯讀，使用 Azure CLI 的登入（az login），無需輸入金鑰。正式環境故障和恢復時，會在所有螢幕上提醒。"
+  },
+  "author": "Loksly",
+  "license": "MIT",
+  "homepage": "https://github.com/kiosko-lcd/kiosko-plugin-azure#readme",
+  "repository": "https://github.com/kiosko-lcd/kiosko-plugin-azure",
+  "icon": "cloud",
+  "sdk": "^0.2.24",
+  "platforms": [
+    "linux",
+    "darwin",
+    "win32"
+  ],
+  "languages": [
+    "en",
+    "es",
+    "de",
+    "zh-Hant",
+    "zh-Hans"
+  ],
+  "categories": [
+    "dev"
+  ],
+  "tags": [
+    "azure",
+    "cloud",
+    "status",
+    "health",
+    "monitoring",
+    "container-apps",
+    "alerts"
+  ],
+  "permissions": {
+    "network": [
+      "management.azure.com",
+      "user"
+    ],
+    "exec": [
+      "az"
+    ]
+  },
+  "riskyOptions": [
+    {
+      "path": "azure/status: probes[].url",
+      "risk": [
+        "network"
+      ],
+      "secret": false
+    },
+    {
+      "path": "azure/status: azBin",
+      "risk": [
+        "exec"
+      ],
+      "secret": false
+    },
+    {
+      "path": "azure/status: azConfigDir",
+      "risk": [
+        "path"
+      ],
+      "secret": false
+    }
+  ],
+  "requires": [],
+  "capabilities": [
+    "source-deps"
+  ],
+  "kiosko": "0.2.17",
+  "optional": [],
+  "widgets": [
+    {
+      "type": "azure/status",
+      "name": {
+        "en": "Azure status",
+        "es": "Estado de Azure",
+        "de": "Azure-Status",
+        "zh-Hans": "Azure 状态",
+        "zh-Hant": "Azure 狀態"
+      },
+      "description": {
+        "en": "Is everything all right in Azure? A lamp per environment that reads from across the room (all good, attention, down, stopped, signed out) and the one to three things that are wrong.",
+        "es": "¿Está todo bien en Azure? Un semáforo por entorno que se lee desde lejos (todo bien, atención, caído, parado, sin sesión) y las una a tres cosas que fallan.",
+        "de": "Ist in Azure alles in Ordnung? Eine Ampel pro Umgebung, die man von Weitem liest (alles gut, Achtung, Ausfall, gestoppt, abgemeldet), und die ein bis drei Dinge, die nicht stimmen.",
+        "zh-Hans": "Azure 一切正常吗？每个环境一个远处也能看清的指示灯（正常、需注意、故障、已停止、未登录），以及出问题的一到三件事。",
+        "zh-Hant": "Azure 一切正常嗎？每個環境一個遠處也能看清的指示燈（正常、需注意、故障、已停止、未登入），以及出問題的一到三件事。"
+      },
+      "icon": "cloud",
+      "category": "dev",
+      "tags": [
+        "azure",
+        "cloud",
+        "status",
+        "health",
+        "monitoring"
+      ],
+      "size": {
+        "min": {
+          "w": 160,
+          "h": 100
+        },
+        "preferred": {
+          "w": 420,
+          "h": 240
+        }
+      },
+      "chrome": "card",
+      "sources": [
+        "azure/status"
+      ],
+      "options": {
+        "default": {
+          "environments": [],
+          "showChecked": true
+        },
+        "x-ui": {},
+        "type": "object",
+        "properties": {
+          "environments": {
+            "title": "Environments",
+            "description": "Their labels (PRO, PRE…). Empty: all.",
+            "default": [],
+            "x-ui": {
+              "label": {
+                "en": "Environments",
+                "es": "Entornos",
+                "de": "Umgebungen",
+                "zh-Hans": "环境",
+                "zh-Hant": "環境"
+              },
+              "help": {
+                "en": "Their labels (PRO, PRE…). Empty: all.",
+                "es": "Sus etiquetas (PRO, PRE…). Vacío: todos.",
+                "de": "Ihre Kürzel (PRO, PRE …). Leer: alle.",
+                "zh-Hans": "环境标签（PRO、PRE…）。留空：全部。",
+                "zh-Hant": "環境標籤（PRO、PRE…）。留空：全部。"
+              },
+              "widget": "filter",
+              "choices": {
+                "source": "azure/status",
+                "list": "labels"
+              }
+            },
+            "type": "array",
+            "items": {
+              "default": "",
+              "x-ui": {
+                "placeholder": "name, group/*, !old-*",
+                "choices": {
+                  "source": "azure/status",
+                  "list": "labels"
+                }
+              },
+              "type": "string"
+            },
+            "x-filter": true
+          },
+          "showChecked": {
+            "title": "Show when it was checked",
+            "default": true,
+            "x-ui": {
+              "label": {
+                "en": "Show when it was checked",
+                "es": "Mostrar cuándo se comprobó",
+                "de": "Zeigen, wann geprüft wurde",
+                "zh-Hans": "显示检查时间",
+                "zh-Hant": "顯示檢查時間"
+              }
+            },
+            "type": "boolean"
+          }
+        }
+      },
+      "screenshot": "docs/status.png",
+      "animated": false,
+      "urgent": true
+    },
+    {
+      "type": "azure/apps",
+      "name": {
+        "en": "Container apps",
+        "es": "Container apps",
+        "de": "Container Apps",
+        "zh-Hans": "容器应用",
+        "zh-Hant": "容器應用程式"
+      },
+      "description": {
+        "en": "The container apps of each Azure environment, the ones in trouble first: replicas, 5xx errors and restarts in the last 15 minutes.",
+        "es": "Las container apps de cada entorno de Azure, primero las que tienen problemas: réplicas, errores 5xx y reinicios de los últimos 15 minutos.",
+        "de": "Die Container Apps jeder Azure-Umgebung, die mit Problemen zuerst: Replikate, 5xx-Fehler und Neustarts der letzten 15 Minuten.",
+        "zh-Hans": "各个 Azure 环境中的容器应用，有问题的排在前面：副本数、最近 15 分钟的 5xx 错误和重启次数。",
+        "zh-Hant": "各個 Azure 環境中的容器應用程式，有問題的排在前面：副本數、最近 15 分鐘的 5xx 錯誤和重啟次數。"
+      },
+      "icon": "boxes",
+      "category": "dev",
+      "tags": [
+        "azure",
+        "cloud",
+        "container-apps",
+        "monitoring"
+      ],
+      "size": {
+        "min": {
+          "w": 200,
+          "h": 90
+        },
+        "preferred": {
+          "w": 440,
+          "h": 300
+        }
+      },
+      "chrome": "card",
+      "sources": [
+        "azure/status"
+      ],
+      "options": {
+        "default": {
+          "rows": 0,
+          "layout": "auto",
+          "environments": [],
+          "onlyProblems": false
+        },
+        "x-ui": {},
+        "type": "object",
+        "properties": {
+          "rows": {
+            "title": "Rows",
+            "description": "0 = as many as fit. A number shows that many, in rows of a readable size (fewer when the tile is too small for them); the rest are counted in \"+N more\".",
+            "default": 0,
+            "x-ui": {
+              "label": {
+                "en": "Rows",
+                "es": "Filas",
+                "de": "Zeilen",
+                "zh-Hant": "列數",
+                "zh-Hans": "行数"
+              },
+              "help": {
+                "en": "0 = as many as fit. A number shows that many, in rows of a readable size (fewer when the tile is too small for them); the rest are counted in \"+N more\".",
+                "es": "0 = las que quepan. Con un número se ven esas, en filas de un tamaño legible (menos si la tesela no da para ellas); el resto se cuenta en «+N más».",
+                "de": "0 = so viele, wie passen. Eine Zahl zeigt so viele, in Zeilen lesbarer Größe (weniger, wenn die Kachel dafür zu klein ist); der Rest wird als „+N weitere“ gezählt.",
+                "zh-Hant": "0 = 盡量放滿。填數字則顯示該數量，並以易讀的大小排列（方格太小時會減少）；其餘的計入「還有 N 個」。",
+                "zh-Hans": "0 = 尽量放满。填数字则显示该数量，并以易读的大小排列（格子太小时会减少）；其余的计入“还有 N 个”。"
+              }
+            },
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 30
+          },
+          "layout": {
+            "title": "Row layout",
+            "description": "Automatic: the widget picks by the tile's shape.",
+            "default": "auto",
+            "x-ui": {
+              "label": {
+                "en": "Row layout",
+                "es": "Formato de fila",
+                "de": "Zeilenlayout",
+                "zh-Hant": "列版面",
+                "zh-Hans": "行布局"
+              },
+              "help": {
+                "en": "Automatic: the widget picks by the tile's shape.",
+                "es": "Automático: el widget elige según la forma de la tesela.",
+                "de": "Automatisch: Das Widget wählt nach der Form der Kachel.",
+                "zh-Hant": "自動：小工具依方格形狀選擇。",
+                "zh-Hans": "自动：小组件根据格子形状选择。"
+              },
+              "labels": {
+                "auto": {
+                  "en": "Automatic",
+                  "es": "Automático",
+                  "de": "Automatisch",
+                  "zh-Hant": "自動",
+                  "zh-Hans": "自动"
+                },
+                "one-line": {
+                  "en": "One line",
+                  "es": "Una línea",
+                  "de": "Eine Zeile",
+                  "zh-Hant": "單行",
+                  "zh-Hans": "单行"
+                },
+                "detailed": {
+                  "en": "Detailed",
+                  "es": "Detallado",
+                  "de": "Ausführlich",
+                  "zh-Hant": "詳細",
+                  "zh-Hans": "详细"
+                }
+              }
+            },
+            "type": "string",
+            "enum": [
+              "auto",
+              "one-line",
+              "detailed"
+            ]
+          },
+          "environments": {
+            "title": "Environments",
+            "description": "Their labels (PRO, PRE…). Empty: all.",
+            "default": [],
+            "x-ui": {
+              "label": {
+                "en": "Environments",
+                "es": "Entornos",
+                "de": "Umgebungen",
+                "zh-Hans": "环境",
+                "zh-Hant": "環境"
+              },
+              "help": {
+                "en": "Their labels (PRO, PRE…). Empty: all.",
+                "es": "Sus etiquetas (PRO, PRE…). Vacío: todos.",
+                "de": "Ihre Kürzel (PRO, PRE …). Leer: alle.",
+                "zh-Hans": "环境标签（PRO、PRE…）。留空：全部。",
+                "zh-Hant": "環境標籤（PRO、PRE…）。留空：全部。"
+              },
+              "widget": "filter",
+              "choices": {
+                "source": "azure/status",
+                "list": "labels"
+              }
+            },
+            "type": "array",
+            "items": {
+              "default": "",
+              "x-ui": {
+                "placeholder": "name, group/*, !old-*",
+                "choices": {
+                  "source": "azure/status",
+                  "list": "labels"
+                }
+              },
+              "type": "string"
+            },
+            "x-filter": true
+          },
+          "onlyProblems": {
+            "title": "Only the ones in trouble",
+            "default": false,
+            "x-ui": {
+              "label": {
+                "en": "Only the ones in trouble",
+                "es": "Solo las que tienen problemas",
+                "de": "Nur die mit Problemen",
+                "zh-Hans": "只显示有问题的",
+                "zh-Hant": "只顯示有問題的"
+              }
+            },
+            "type": "boolean"
+          }
+        }
+      },
+      "screenshot": "docs/apps.png",
+      "animated": false,
+      "urgent": false
+    },
+    {
+      "type": "azure/alerts",
+      "name": {
+        "en": "Azure alerts",
+        "es": "Alertas de Azure",
+        "de": "Azure-Alarme",
+        "zh-Hans": "Azure 警报",
+        "zh-Hant": "Azure 警報"
+      },
+      "description": {
+        "en": "The Azure Monitor alerts firing now, the most severe first: severity, environment, rule, what it is about and for how long.",
+        "es": "Las alertas de Azure Monitor disparadas ahora, las más graves primero: severidad, entorno, regla, sobre qué y desde hace cuánto.",
+        "de": "Die gerade ausgelösten Azure-Monitor-Alarme, die schwersten zuerst: Schweregrad, Umgebung, Regel, worum es geht und seit wann.",
+        "zh-Hans": "当前触发的 Azure Monitor 警报，最严重的排在前面：严重级别、环境、规则、涉及对象和持续时间。",
+        "zh-Hant": "目前觸發的 Azure Monitor 警報，最嚴重的排在前面：嚴重等級、環境、規則、涉及對象和持續時間。"
+      },
+      "icon": "bell-ring",
+      "category": "dev",
+      "tags": [
+        "azure",
+        "cloud",
+        "alerts",
+        "monitoring"
+      ],
+      "size": {
+        "min": {
+          "w": 220,
+          "h": 80
+        },
+        "preferred": {
+          "w": 440,
+          "h": 200
+        }
+      },
+      "chrome": "card",
+      "sources": [
+        "azure/status"
+      ],
+      "options": {
+        "default": {
+          "rows": 0,
+          "layout": "auto",
+          "environments": []
+        },
+        "x-ui": {},
+        "type": "object",
+        "properties": {
+          "rows": {
+            "title": "Rows",
+            "description": "0 = as many as fit. A number shows that many, in rows of a readable size (fewer when the tile is too small for them); the rest are counted in \"+N more\".",
+            "default": 0,
+            "x-ui": {
+              "label": {
+                "en": "Rows",
+                "es": "Filas",
+                "de": "Zeilen",
+                "zh-Hant": "列數",
+                "zh-Hans": "行数"
+              },
+              "help": {
+                "en": "0 = as many as fit. A number shows that many, in rows of a readable size (fewer when the tile is too small for them); the rest are counted in \"+N more\".",
+                "es": "0 = las que quepan. Con un número se ven esas, en filas de un tamaño legible (menos si la tesela no da para ellas); el resto se cuenta en «+N más».",
+                "de": "0 = so viele, wie passen. Eine Zahl zeigt so viele, in Zeilen lesbarer Größe (weniger, wenn die Kachel dafür zu klein ist); der Rest wird als „+N weitere“ gezählt.",
+                "zh-Hant": "0 = 盡量放滿。填數字則顯示該數量，並以易讀的大小排列（方格太小時會減少）；其餘的計入「還有 N 個」。",
+                "zh-Hans": "0 = 尽量放满。填数字则显示该数量，并以易读的大小排列（格子太小时会减少）；其余的计入“还有 N 个”。"
+              }
+            },
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 30
+          },
+          "layout": {
+            "title": "Row layout",
+            "description": "Automatic: the widget picks by the tile's shape.",
+            "default": "auto",
+            "x-ui": {
+              "label": {
+                "en": "Row layout",
+                "es": "Formato de fila",
+                "de": "Zeilenlayout",
+                "zh-Hant": "列版面",
+                "zh-Hans": "行布局"
+              },
+              "help": {
+                "en": "Automatic: the widget picks by the tile's shape.",
+                "es": "Automático: el widget elige según la forma de la tesela.",
+                "de": "Automatisch: Das Widget wählt nach der Form der Kachel.",
+                "zh-Hant": "自動：小工具依方格形狀選擇。",
+                "zh-Hans": "自动：小组件根据格子形状选择。"
+              },
+              "labels": {
+                "auto": {
+                  "en": "Automatic",
+                  "es": "Automático",
+                  "de": "Automatisch",
+                  "zh-Hant": "自動",
+                  "zh-Hans": "自动"
+                },
+                "one-line": {
+                  "en": "One line",
+                  "es": "Una línea",
+                  "de": "Eine Zeile",
+                  "zh-Hant": "單行",
+                  "zh-Hans": "单行"
+                },
+                "detailed": {
+                  "en": "Detailed",
+                  "es": "Detallado",
+                  "de": "Ausführlich",
+                  "zh-Hant": "詳細",
+                  "zh-Hans": "详细"
+                }
+              }
+            },
+            "type": "string",
+            "enum": [
+              "auto",
+              "one-line",
+              "detailed"
+            ]
+          },
+          "environments": {
+            "title": "Environments",
+            "description": "Their labels (PRO, PRE…). Empty: all.",
+            "default": [],
+            "x-ui": {
+              "label": {
+                "en": "Environments",
+                "es": "Entornos",
+                "de": "Umgebungen",
+                "zh-Hans": "环境",
+                "zh-Hant": "環境"
+              },
+              "help": {
+                "en": "Their labels (PRO, PRE…). Empty: all.",
+                "es": "Sus etiquetas (PRO, PRE…). Vacío: todos.",
+                "de": "Ihre Kürzel (PRO, PRE …). Leer: alle.",
+                "zh-Hans": "环境标签（PRO、PRE…）。留空：全部。",
+                "zh-Hant": "環境標籤（PRO、PRE…）。留空：全部。"
+              },
+              "widget": "filter",
+              "choices": {
+                "source": "azure/status",
+                "list": "labels"
+              }
+            },
+            "type": "array",
+            "items": {
+              "default": "",
+              "x-ui": {
+                "placeholder": "name, group/*, !old-*",
+                "choices": {
+                  "source": "azure/status",
+                  "list": "labels"
+                }
+              },
+              "type": "string"
+            },
+            "x-filter": true
+          }
+        }
+      },
+      "screenshot": "docs/alerts.png",
+      "animated": false,
+      "urgent": false
+    }
+  ],
+  "sources": [
+    {
+      "type": "azure/status",
+      "name": {
+        "en": "Azure status",
+        "es": "Estado de Azure",
+        "de": "Azure-Status",
+        "zh-Hans": "Azure 状态",
+        "zh-Hant": "Azure 狀態"
+      },
+      "description": {
+        "en": "Each Azure environment’s health, read only with the Azure CLI’s sign-in: container apps, gateways, Redis, Resource Health, Azure Monitor alerts and your URLs.",
+        "es": "La salud de cada entorno de Azure, solo lectura y con la sesión de Azure CLI: container apps, gateways, Redis, Resource Health, alertas de Azure Monitor y tus URL.",
+        "de": "Der Zustand jeder Azure-Umgebung, nur lesend mit der Anmeldung der Azure CLI: Container Apps, Gateways, Redis, Resource Health, Azure-Monitor-Alarme und deine URLs.",
+        "zh-Hans": "各个 Azure 环境的健康状况，只读，使用 Azure CLI 的登录：容器应用、网关、Redis、资源运行状况、Azure Monitor 警报和你的网址。",
+        "zh-Hant": "各個 Azure 環境的健康狀況，唯讀，使用 Azure CLI 的登入：容器應用程式、閘道、Redis、資源健康狀態、Azure Monitor 警報和你的網址。"
+      },
+      "polled": true,
+      "intervalMs": 180000,
+      "options": {
+        "default": {
+          "environments": [],
+          "ignore": [],
+          "errorsWarn": 5,
+          "errorsAlert": 50,
+          "restartsWarn": 1,
+          "restartsAlert": 5,
+          "redisWarn": 80,
+          "redisAlert": 95,
+          "maxSeverity": "sev3",
+          "statelessMs": 3600000,
+          "probes": [],
+          "azBin": "az",
+          "azConfigDir": ""
+        },
+        "x-ui": {},
+        "type": "object",
+        "properties": {
+          "environments": {
+            "title": "Environments",
+            "description": "Empty: every enabled subscription the Azure CLI’s sign-in sees, labelled by its name.",
+            "default": [],
+            "x-ui": {
+              "label": {
+                "en": "Environments",
+                "es": "Entornos",
+                "de": "Umgebungen",
+                "zh-Hans": "环境",
+                "zh-Hant": "環境"
+              },
+              "help": {
+                "en": "Empty: every enabled subscription the Azure CLI’s sign-in sees, labelled by its name.",
+                "es": "Vacío: todas las suscripciones habilitadas que ve la sesión de Azure CLI, etiquetadas por su nombre.",
+                "de": "Leer: alle aktivierten Abonnements, die die Anmeldung der Azure CLI sieht, nach ihrem Namen benannt.",
+                "zh-Hans": "留空：Azure CLI 登录可见的所有已启用订阅，按名称加标签。",
+                "zh-Hant": "留空：Azure CLI 登入可見的所有已啟用訂閱，依名稱加標籤。"
+              }
+            },
+            "type": "array",
+            "items": {
+              "default": {
+                "subscription": "",
+                "label": "",
+                "importance": "auto",
+                "stopped": "warn"
+              },
+              "x-ui": {},
+              "type": "object",
+              "properties": {
+                "subscription": {
+                  "title": "Subscription",
+                  "description": "Its name or its id, as `az account list` shows them.",
+                  "default": "",
+                  "x-ui": {
+                    "label": {
+                      "en": "Subscription",
+                      "es": "Suscripción",
+                      "de": "Abonnement",
+                      "zh-Hans": "订阅",
+                      "zh-Hant": "訂閱"
+                    },
+                    "help": {
+                      "en": "Its name or its id, as `az account list` shows them.",
+                      "es": "Su nombre o su id, como los muestra `az account list`.",
+                      "de": "Name oder ID, wie `az account list` sie zeigt.",
+                      "zh-Hans": "订阅名称或 ID，与 `az account list` 显示的一致。",
+                      "zh-Hant": "訂閱名稱或 ID，與 `az account list` 顯示的一致。"
+                    },
+                    "choices": {
+                      "source": "azure/status",
+                      "list": "subscriptions"
+                    }
+                  },
+                  "type": "string"
+                },
+                "label": {
+                  "title": "Label",
+                  "description": "A few letters for the panel. Empty: from its name (PRO, PRE, DEV…).",
+                  "default": "",
+                  "x-ui": {
+                    "label": {
+                      "en": "Label",
+                      "es": "Etiqueta",
+                      "de": "Kürzel",
+                      "zh-Hans": "标签",
+                      "zh-Hant": "標籤"
+                    },
+                    "help": {
+                      "en": "A few letters for the panel. Empty: from its name (PRO, PRE, DEV…).",
+                      "es": "Unas pocas letras para el panel. Vacío: por su nombre (PRO, PRE, DEV…).",
+                      "de": "Ein paar Buchstaben für das Panel. Leer: aus dem Namen (PRO, PRE, DEV …).",
+                      "zh-Hans": "面板上显示的几个字母。留空：根据名称推断（PRO、PRE、DEV…）。",
+                      "zh-Hant": "面板上顯示的幾個字母。留空：依名稱推斷（PRO、PRE、DEV…）。"
+                    },
+                    "placeholder": "PRO"
+                  },
+                  "type": "string"
+                },
+                "importance": {
+                  "title": "Importance",
+                  "description": "Important: what stops the service turns it red, and its alerts reach every screen. Normal: amber at most. Automatic: important if its name says production.",
+                  "default": "auto",
+                  "x-ui": {
+                    "label": {
+                      "en": "Importance",
+                      "es": "Importancia",
+                      "de": "Wichtigkeit",
+                      "zh-Hans": "重要性",
+                      "zh-Hant": "重要性"
+                    },
+                    "help": {
+                      "en": "Important: what stops the service turns it red, and its alerts reach every screen. Normal: amber at most. Automatic: important if its name says production.",
+                      "es": "Importante: lo que para el servicio lo pone en rojo y sus avisos llegan a todas las pantallas. Normal: ámbar como mucho. Automática: importante si su nombre dice producción.",
+                      "de": "Wichtig: Was den Dienst stoppt, färbt es rot, und seine Hinweise erreichen jeden Bildschirm. Normal: höchstens gelb. Automatisch: wichtig, wenn der Name Produktion sagt.",
+                      "zh-Hans": "重要：导致服务中断的问题会显示为红色，并在所有屏幕上提醒。普通：最多显示为琥珀色。自动：名称表明是生产环境时视为重要。",
+                      "zh-Hant": "重要：導致服務中斷的問題會顯示為紅色，並在所有螢幕上提醒。普通：最多顯示為琥珀色。自動：名稱表明是正式環境時視為重要。"
+                    },
+                    "labels": {
+                      "auto": {
+                        "en": "Automatic",
+                        "es": "Automática",
+                        "de": "Automatisch",
+                        "zh-Hans": "自动",
+                        "zh-Hant": "自動"
+                      },
+                      "high": {
+                        "en": "Important (production)",
+                        "es": "Importante (producción)",
+                        "de": "Wichtig (Produktion)",
+                        "zh-Hans": "重要（生产环境）",
+                        "zh-Hant": "重要（正式環境）"
+                      },
+                      "normal": {
+                        "en": "Normal",
+                        "es": "Normal",
+                        "de": "Normal",
+                        "zh-Hans": "普通",
+                        "zh-Hant": "普通"
+                      }
+                    }
+                  },
+                  "type": "string",
+                  "enum": [
+                    "auto",
+                    "high",
+                    "normal"
+                  ]
+                },
+                "stopped": {
+                  "title": "Stopped apps and VMs",
+                  "description": "Normal: for an environment stopped on purpose (at night, to save): with every app stopped it shows Stopped, in grey, and what follows from it doesn’t count.",
+                  "default": "warn",
+                  "x-ui": {
+                    "label": {
+                      "en": "Stopped apps and VMs",
+                      "es": "Apps y VM paradas",
+                      "de": "Gestoppte Apps und VMs",
+                      "zh-Hans": "已停止的应用和虚拟机",
+                      "zh-Hant": "已停止的應用程式和虛擬機"
+                    },
+                    "help": {
+                      "en": "Normal: for an environment stopped on purpose (at night, to save): with every app stopped it shows Stopped, in grey, and what follows from it doesn’t count.",
+                      "es": "Normal: para un entorno que se para a propósito (de noche, para ahorrar): con todas las apps paradas sale Parado, en gris, y lo que se deriva de ello no cuenta.",
+                      "de": "Normal: für eine absichtlich gestoppte Umgebung (nachts, zum Sparen): Sind alle Apps gestoppt, zeigt sie grau „Gestoppt“, und was daraus folgt, zählt nicht.",
+                      "zh-Hans": "普通：适用于有意停止的环境（夜间省钱）：所有应用都停止时显示灰色“已停止”，由此引起的问题不计入。",
+                      "zh-Hant": "普通：適用於刻意停止的環境（夜間省錢）：所有應用程式都停止時顯示灰色「已停止」，由此引起的問題不計入。"
+                    },
+                    "labels": {
+                      "warn": {
+                        "en": "Attention (amber)",
+                        "es": "Atención (ámbar)",
+                        "de": "Achtung (gelb)",
+                        "zh-Hans": "需注意（琥珀色）",
+                        "zh-Hant": "需注意（琥珀色）"
+                      },
+                      "ok": {
+                        "en": "Normal",
+                        "es": "Normal",
+                        "de": "Normal",
+                        "zh-Hans": "正常",
+                        "zh-Hant": "正常"
+                      },
+                      "alert": {
+                        "en": "Down (red)",
+                        "es": "Caído (rojo)",
+                        "de": "Ausfall (rot)",
+                        "zh-Hans": "故障（红色）",
+                        "zh-Hant": "故障（紅色）"
+                      }
+                    }
+                  },
+                  "type": "string",
+                  "enum": [
+                    "warn",
+                    "ok",
+                    "alert"
+                  ]
+                }
+              }
+            }
+          },
+          "ignore": {
+            "title": "Leave out",
+            "description": "Resources, resource types or alert rules not to watch, by name or pattern: a test VM, microsoft.compute/virtualmachines, *-cpu-alert.",
+            "default": [],
+            "x-ui": {
+              "label": {
+                "en": "Leave out",
+                "es": "Dejar fuera",
+                "de": "Auslassen",
+                "zh-Hans": "忽略",
+                "zh-Hant": "忽略"
+              },
+              "help": {
+                "en": "Resources, resource types or alert rules not to watch, by name or pattern: a test VM, microsoft.compute/virtualmachines, *-cpu-alert.",
+                "es": "Recursos, tipos de recurso o reglas de alerta que no vigilar, por nombre o patrón: una VM de pruebas, microsoft.compute/virtualmachines, *-cpu-alert.",
+                "de": "Ressourcen, Ressourcentypen oder Alarmregeln, die nicht überwacht werden, nach Name oder Muster: eine Test-VM, microsoft.compute/virtualmachines, *-cpu-alert.",
+                "zh-Hans": "不监视的资源、资源类型或警报规则，按名称或模式：测试虚拟机、microsoft.compute/virtualmachines、*-cpu-alert。",
+                "zh-Hant": "不監看的資源、資源類型或警報規則，依名稱或模式：測試虛擬機、microsoft.compute/virtualmachines、*-cpu-alert。"
+              },
+              "widget": "filter"
+            },
+            "type": "array",
+            "items": {
+              "default": "",
+              "x-ui": {
+                "placeholder": "name, group/*, !old-*"
+              },
+              "type": "string"
+            },
+            "x-filter": true
+          },
+          "errorsWarn": {
+            "title": "5xx errors: amber from",
+            "description": "In 15 minutes, per container app. 0: never.",
+            "default": 5,
+            "x-ui": {
+              "label": {
+                "en": "5xx errors: amber from",
+                "es": "Errores 5xx: ámbar desde",
+                "de": "5xx-Fehler: gelb ab",
+                "zh-Hans": "5xx 错误：琥珀色起点",
+                "zh-Hant": "5xx 錯誤：琥珀色起點"
+              },
+              "help": {
+                "en": "In 15 minutes, per container app. 0: never.",
+                "es": "En 15 minutos, por container app. 0: nunca.",
+                "de": "In 15 Minuten, pro Container App. 0: nie.",
+                "zh-Hans": "每个容器应用 15 分钟内的数量。0：从不。",
+                "zh-Hant": "每個容器應用程式 15 分鐘內的數量。0：從不。"
+              }
+            },
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100000
+          },
+          "errorsAlert": {
+            "title": "5xx errors: red from",
+            "default": 50,
+            "x-ui": {
+              "label": {
+                "en": "5xx errors: red from",
+                "es": "Errores 5xx: rojo desde",
+                "de": "5xx-Fehler: rot ab",
+                "zh-Hans": "5xx 错误：红色起点",
+                "zh-Hant": "5xx 錯誤：紅色起點"
+              }
+            },
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100000
+          },
+          "restartsWarn": {
+            "title": "Restarts: amber from",
+            "description": "In 15 minutes, per container app. 0: never.",
+            "default": 1,
+            "x-ui": {
+              "label": {
+                "en": "Restarts: amber from",
+                "es": "Reinicios: ámbar desde",
+                "de": "Neustarts: gelb ab",
+                "zh-Hans": "重启：琥珀色起点",
+                "zh-Hant": "重啟：琥珀色起點"
+              },
+              "help": {
+                "en": "In 15 minutes, per container app. 0: never.",
+                "es": "En 15 minutos, por container app. 0: nunca.",
+                "de": "In 15 Minuten, pro Container App. 0: nie.",
+                "zh-Hans": "每个容器应用 15 分钟内的次数。0：从不。",
+                "zh-Hant": "每個容器應用程式 15 分鐘內的次數。0：從不。"
+              }
+            },
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000
+          },
+          "restartsAlert": {
+            "title": "Restarts: red from",
+            "default": 5,
+            "x-ui": {
+              "label": {
+                "en": "Restarts: red from",
+                "es": "Reinicios: rojo desde",
+                "de": "Neustarts: rot ab",
+                "zh-Hans": "重启：红色起点",
+                "zh-Hant": "重啟：紅色起點"
+              }
+            },
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000
+          },
+          "redisWarn": {
+            "title": "Redis: amber from",
+            "description": "Its server load or memory used.",
+            "default": 80,
+            "x-ui": {
+              "label": {
+                "en": "Redis: amber from",
+                "es": "Redis: ámbar desde",
+                "de": "Redis: gelb ab",
+                "zh-Hans": "Redis：琥珀色起点",
+                "zh-Hant": "Redis：琥珀色起點"
+              },
+              "help": {
+                "en": "Its server load or memory used.",
+                "es": "Su carga o su memoria usada.",
+                "de": "Seine Serverlast oder der belegte Speicher.",
+                "zh-Hans": "服务器负载或已用内存。",
+                "zh-Hant": "伺服器負載或已用記憶體。"
+              },
+              "unit": "%"
+            },
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "redisAlert": {
+            "title": "Redis: red from",
+            "default": 95,
+            "x-ui": {
+              "label": {
+                "en": "Redis: red from",
+                "es": "Redis: rojo desde",
+                "de": "Redis: rot ab",
+                "zh-Hans": "Redis：红色起点",
+                "zh-Hant": "Redis：紅色起點"
+              },
+              "unit": "%"
+            },
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "maxSeverity": {
+            "title": "Azure Monitor alerts up to",
+            "description": "Sev0–Sev1 turn it red, Sev2 amber; Sev3–Sev4 are only listed.",
+            "default": "sev3",
+            "x-ui": {
+              "label": {
+                "en": "Azure Monitor alerts up to",
+                "es": "Alertas de Azure Monitor hasta",
+                "de": "Azure-Monitor-Alarme bis",
+                "zh-Hans": "Azure Monitor 警报级别上限",
+                "zh-Hant": "Azure Monitor 警報級別上限"
+              },
+              "help": {
+                "en": "Sev0–Sev1 turn it red, Sev2 amber; Sev3–Sev4 are only listed.",
+                "es": "Sev0–Sev1 ponen rojo, Sev2 ámbar; Sev3–Sev4 solo se listan.",
+                "de": "Sev0–Sev1 färben rot, Sev2 gelb; Sev3–Sev4 werden nur aufgelistet.",
+                "zh-Hans": "Sev0–Sev1 显示红色，Sev2 琥珀色；Sev3–Sev4 仅列出。",
+                "zh-Hant": "Sev0–Sev1 顯示紅色，Sev2 琥珀色；Sev3–Sev4 僅列出。"
+              },
+              "labels": {
+                "sev0": "Sev0",
+                "sev1": "Sev1",
+                "sev2": "Sev2",
+                "sev3": "Sev3",
+                "sev4": "Sev4"
+              }
+            },
+            "type": "string",
+            "enum": [
+              "sev0",
+              "sev1",
+              "sev2",
+              "sev3",
+              "sev4"
+            ]
+          },
+          "statelessMs": {
+            "title": "Alerts that don’t resolve count for",
+            "description": "Log and activity log alerts stay “fired” until someone closes them. 0: until then.",
+            "default": 3600000,
+            "x-ui": {
+              "label": {
+                "en": "Alerts that don’t resolve count for",
+                "es": "Las alertas que no se resuelven cuentan durante",
+                "de": "Alarme, die sich nicht auflösen, zählen",
+                "zh-Hans": "不会自动解除的警报计入时长",
+                "zh-Hant": "不會自動解除的警報計入時長"
+              },
+              "help": {
+                "en": "Log and activity log alerts stay “fired” until someone closes them. 0: until then.",
+                "es": "Las alertas de logs y del registro de actividad siguen «disparadas» hasta que alguien las cierra. 0: hasta entonces.",
+                "de": "Log- und Aktivitätsprotokoll-Alarme bleiben „ausgelöst“, bis sie jemand schließt. 0: bis dahin.",
+                "zh-Hans": "日志和活动日志警报会一直保持“已触发”，直到有人关闭。0：一直计入。",
+                "zh-Hant": "記錄和活動記錄警報會一直保持「已觸發」，直到有人關閉。0：一直計入。"
+              },
+              "unit": "ms"
+            },
+            "type": "integer",
+            "minimum": 0
+          },
+          "probes": {
+            "title": "Your URLs",
+            "description": "Asked once per check, without following redirects.",
+            "default": [],
+            "x-ui": {
+              "label": {
+                "en": "Your URLs",
+                "es": "Tus URL",
+                "de": "Deine URLs",
+                "zh-Hans": "你的网址",
+                "zh-Hant": "你的網址"
+              },
+              "help": {
+                "en": "Asked once per check, without following redirects.",
+                "es": "Se piden una vez por comprobación, sin seguir redirecciones.",
+                "de": "Einmal pro Prüfung abgefragt, ohne Weiterleitungen zu folgen.",
+                "zh-Hans": "每次检查请求一次，不跟随重定向。",
+                "zh-Hant": "每次檢查請求一次，不跟隨重新導向。"
+              }
+            },
+            "type": "array",
+            "items": {
+              "default": {
+                "url": "",
+                "label": "",
+                "env": "",
+                "expect": 200,
+                "slowMs": 3000
+              },
+              "x-ui": {},
+              "type": "object",
+              "properties": {
+                "url": {
+                  "title": "URL",
+                  "default": "",
+                  "x-ui": {
+                    "label": {
+                      "en": "URL",
+                      "es": "URL",
+                      "de": "URL",
+                      "zh-Hans": "网址",
+                      "zh-Hant": "網址"
+                    },
+                    "placeholder": "https://www.example.com/health",
+                    "format": "url"
+                  },
+                  "x-risk": "network",
+                  "type": "string"
+                },
+                "label": {
+                  "title": "Name",
+                  "description": "Empty: its address.",
+                  "default": "",
+                  "x-ui": {
+                    "label": {
+                      "en": "Name",
+                      "es": "Nombre",
+                      "de": "Name",
+                      "zh-Hans": "名称",
+                      "zh-Hant": "名稱"
+                    },
+                    "help": {
+                      "en": "Empty: its address.",
+                      "es": "Vacío: su dirección.",
+                      "de": "Leer: die Adresse.",
+                      "zh-Hans": "留空：使用其地址。",
+                      "zh-Hant": "留空：使用其位址。"
+                    },
+                    "placeholder": "web"
+                  },
+                  "type": "string"
+                },
+                "env": {
+                  "title": "Environment",
+                  "description": "The label of the environment it belongs to. Empty: the first.",
+                  "default": "",
+                  "x-ui": {
+                    "label": {
+                      "en": "Environment",
+                      "es": "Entorno",
+                      "de": "Umgebung",
+                      "zh-Hans": "环境",
+                      "zh-Hant": "環境"
+                    },
+                    "help": {
+                      "en": "The label of the environment it belongs to. Empty: the first.",
+                      "es": "La etiqueta del entorno al que pertenece. Vacío: el primero.",
+                      "de": "Das Kürzel der Umgebung, zu der sie gehört. Leer: die erste.",
+                      "zh-Hans": "所属环境的标签。留空：第一个环境。",
+                      "zh-Hant": "所屬環境的標籤。留空：第一個環境。"
+                    },
+                    "placeholder": "PRO",
+                    "choices": {
+                      "source": "azure/status",
+                      "list": "labels"
+                    }
+                  },
+                  "type": "string"
+                },
+                "expect": {
+                  "title": "Expected status",
+                  "default": 200,
+                  "x-ui": {
+                    "label": {
+                      "en": "Expected status",
+                      "es": "Código esperado",
+                      "de": "Erwarteter Status",
+                      "zh-Hans": "期望状态码",
+                      "zh-Hant": "期望狀態碼"
+                    }
+                  },
+                  "type": "integer",
+                  "minimum": 100,
+                  "maximum": 599
+                },
+                "slowMs": {
+                  "title": "Slow after",
+                  "description": "0: never slow.",
+                  "default": 3000,
+                  "x-ui": {
+                    "label": {
+                      "en": "Slow after",
+                      "es": "Lenta a partir de",
+                      "de": "Langsam ab",
+                      "zh-Hans": "慢于此值视为缓慢",
+                      "zh-Hant": "慢於此值視為緩慢"
+                    },
+                    "help": {
+                      "en": "0: never slow.",
+                      "es": "0: nunca lenta.",
+                      "de": "0: nie langsam.",
+                      "zh-Hans": "0：从不视为缓慢。",
+                      "zh-Hant": "0：從不視為緩慢。"
+                    },
+                    "unit": "ms"
+                  },
+                  "type": "integer",
+                  "minimum": 0
+                }
+              }
+            }
+          },
+          "azBin": {
+            "title": "az command",
+            "description": "Only ever run as `az account get-access-token`.",
+            "default": "az",
+            "x-ui": {
+              "label": {
+                "en": "az command",
+                "es": "Comando az",
+                "de": "az-Befehl",
+                "zh-Hans": "az 命令",
+                "zh-Hant": "az 指令"
+              },
+              "help": {
+                "en": "Only ever run as `az account get-access-token`.",
+                "es": "Solo se ejecuta como `az account get-access-token`.",
+                "de": "Wird nur als `az account get-access-token` ausgeführt.",
+                "zh-Hans": "只会以 `az account get-access-token` 方式运行。",
+                "zh-Hant": "只會以 `az account get-access-token` 方式執行。"
+              },
+              "advanced": true,
+              "format": "path"
+            },
+            "x-risk": "exec",
+            "type": "string"
+          },
+          "azConfigDir": {
+            "title": "az’s configuration folder",
+            "description": "AZURE_CONFIG_DIR, if az’s sign-in is not in the usual one.",
+            "default": "",
+            "x-ui": {
+              "label": {
+                "en": "az’s configuration folder",
+                "es": "Carpeta de configuración de az",
+                "de": "Konfigurationsordner von az",
+                "zh-Hans": "az 的配置文件夹",
+                "zh-Hant": "az 的設定資料夾"
+              },
+              "help": {
+                "en": "AZURE_CONFIG_DIR, if az’s sign-in is not in the usual one.",
+                "es": "AZURE_CONFIG_DIR, si la sesión de az no está en la habitual.",
+                "de": "AZURE_CONFIG_DIR, falls die Anmeldung von az nicht im üblichen liegt.",
+                "zh-Hans": "AZURE_CONFIG_DIR，如果 az 的登录不在默认位置。",
+                "zh-Hant": "AZURE_CONFIG_DIR，如果 az 的登入不在預設位置。"
+              },
+              "advanced": true,
+              "placeholder": "~/.azure",
+              "format": "path"
+            },
+            "x-risk": "path",
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "type": "azure/watch",
+      "name": {
+        "en": "Azure alerts",
+        "es": "Avisos de Azure",
+        "de": "Azure-Hinweise",
+        "zh-Hans": "Azure 提醒",
+        "zh-Hant": "Azure 提醒"
+      },
+      "description": {
+        "en": "An alert on every screen when an important Azure environment goes down, and when it recovers. Turn on “Watch for alerts without a widget” to use it.",
+        "es": "Un aviso en todas las pantallas cuando un entorno importante de Azure cae, y cuando se recupera. Enciende «Vigilar avisos sin widget» para usarlo.",
+        "de": "Ein Hinweis auf jedem Bildschirm, wenn eine wichtige Azure-Umgebung ausfällt und wenn sie sich erholt. Schalte „Ohne Widget auf Hinweise achten“ ein, um es zu nutzen.",
+        "zh-Hans": "当重要的 Azure 环境发生故障以及恢复时，在所有屏幕上提醒。打开“无小组件时也监视提醒”即可使用。",
+        "zh-Hant": "當重要的 Azure 環境發生故障以及恢復時，在所有螢幕上提醒。開啟「無小工具時也監看提醒」即可使用。"
+      },
+      "polled": true,
+      "intervalMs": 60000,
+      "reads": [
+        "azure/status"
+      ],
+      "options": {
+        "default": {
+          "confirmChecks": 2,
+          "onlyImportant": true,
+          "includeWarnings": false,
+          "includeSignIn": true
+        },
+        "x-ui": {},
+        "type": "object",
+        "properties": {
+          "confirmChecks": {
+            "title": "Checks in a row before alerting",
+            "description": "And as many good ones to call it recovered. Two at the usual pace are six minutes.",
+            "default": 2,
+            "x-ui": {
+              "label": {
+                "en": "Checks in a row before alerting",
+                "es": "Comprobaciones seguidas antes de avisar",
+                "de": "Prüfungen in Folge vor dem Hinweis",
+                "zh-Hans": "连续检查几次后提醒",
+                "zh-Hant": "連續檢查幾次後提醒"
+              },
+              "help": {
+                "en": "And as many good ones to call it recovered. Two at the usual pace are six minutes.",
+                "es": "Y otras tantas buenas para darlo por recuperado. Dos, al ritmo normal, son seis minutos.",
+                "de": "Und ebenso viele gute, bis es als behoben gilt. Zwei sind im üblichen Takt sechs Minuten.",
+                "zh-Hans": "恢复也需要同样次数的正常检查。按常规频率，两次约为六分钟。",
+                "zh-Hant": "恢復也需要同樣次數的正常檢查。依一般頻率，兩次約為六分鐘。"
+              }
+            },
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10
+          },
+          "onlyImportant": {
+            "title": "Only important environments",
+            "description": "Production, or those you marked Important.",
+            "default": true,
+            "x-ui": {
+              "label": {
+                "en": "Only important environments",
+                "es": "Solo entornos importantes",
+                "de": "Nur wichtige Umgebungen",
+                "zh-Hans": "仅限重要环境",
+                "zh-Hant": "僅限重要環境"
+              },
+              "help": {
+                "en": "Production, or those you marked Important.",
+                "es": "Producción, o los que marcaste como Importante.",
+                "de": "Produktion oder die, die du als wichtig markiert hast.",
+                "zh-Hans": "生产环境，或你标记为重要的环境。",
+                "zh-Hant": "正式環境，或你標記為重要的環境。"
+              }
+            },
+            "type": "boolean"
+          },
+          "includeWarnings": {
+            "title": "Also amber",
+            "description": "Alert on Attention too, not only on Down.",
+            "default": false,
+            "x-ui": {
+              "label": {
+                "en": "Also amber",
+                "es": "También ámbar",
+                "de": "Auch gelb",
+                "zh-Hans": "琥珀色也提醒",
+                "zh-Hant": "琥珀色也提醒"
+              },
+              "help": {
+                "en": "Alert on Attention too, not only on Down.",
+                "es": "Avisar también con Atención, no solo con Caído.",
+                "de": "Auch bei Achtung hinweisen, nicht nur bei Ausfall.",
+                "zh-Hans": "“需注意”时也提醒，而不只在“故障”时。",
+                "zh-Hant": "「需注意」時也提醒，而不只在「故障」時。"
+              }
+            },
+            "type": "boolean"
+          },
+          "includeSignIn": {
+            "title": "When the sign-in expires",
+            "description": "A warning to run az login, since nothing can be watched until then.",
+            "default": true,
+            "x-ui": {
+              "label": {
+                "en": "When the sign-in expires",
+                "es": "Cuando caduca la sesión",
+                "de": "Wenn die Anmeldung abläuft",
+                "zh-Hans": "登录过期时",
+                "zh-Hant": "登入過期時"
+              },
+              "help": {
+                "en": "A warning to run az login, since nothing can be watched until then.",
+                "es": "Un aviso para hacer az login, porque hasta entonces no se puede vigilar nada.",
+                "de": "Ein Hinweis, az login auszuführen, da bis dahin nichts überwacht werden kann.",
+                "zh-Hans": "提醒运行 az login，在此之前无法监视任何内容。",
+                "zh-Hant": "提醒執行 az login，在此之前無法監看任何內容。"
+              }
+            },
+            "type": "boolean"
+          }
+        }
+      }
+    }
+  ],
+  "interludes": [],
+  "templates": [
+    {
+      "id": "azure",
+      "name": {
+        "en": "Azure",
+        "es": "Azure",
+        "de": "Azure",
+        "zh-Hans": "Azure",
+        "zh-Hant": "Azure"
+      },
+      "icon": "cloud",
+      "widgets": [
+        "azure/status",
+        "azure/apps",
+        "azure/alerts"
+      ],
+      "layouts": [
+        "wide",
+        "square",
+        "tall"
+      ]
+    }
+  ],
+  "support": {
+    "issues": "https://github.com/kiosko-lcd/kiosko-plugin-azure/issues",
+    "docs": "https://github.com/kiosko-lcd/kiosko-plugin-azure#readme"
+  },
+  "resources": {
+    "memoryMb": 35,
+    "cpu": "low",
+    "note": {
+      "en": "The Azure CLI runs about once an hour, for a new token (a second or two of CPU); everything else is a few requests every few minutes.",
+      "es": "Azure CLI se ejecuta más o menos una vez por hora, para un token nuevo (uno o dos segundos de CPU); lo demás son unas pocas peticiones cada pocos minutos.",
+      "de": "Die Azure CLI läuft etwa einmal pro Stunde für ein neues Token (ein bis zwei Sekunden CPU); alles andere sind ein paar Anfragen alle paar Minuten.",
+      "zh-Hans": "Azure CLI 大约每小时运行一次以获取新令牌（占用一两秒 CPU）；其余只是每隔几分钟发出少量请求。",
+      "zh-Hant": "Azure CLI 大約每小時執行一次以取得新權杖（佔用一兩秒 CPU）；其餘只是每隔幾分鐘發出少量請求。"
+    }
+  }
+}

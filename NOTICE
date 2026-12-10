@@ -1,0 +1,29 @@
+kiosko-plugin-azure
+Copyright (c) 2026 Loksly. MIT licence (see LICENSE).
+
+Azure
+-----
+This plugin reads the user's own Azure subscriptions through Microsoft's
+public REST APIs (Azure Resource Manager at https://management.azure.com:
+Subscriptions, Resource Graph, Resource Health, Container Apps revisions and
+Azure Monitor metrics), with a token the user's Azure CLI (az) gives, under
+the user's own sign-in and permissions. It only reads. Azure, Azure
+Resource Manager, Resource Graph, Resource Health, Azure Monitor, Container
+Apps and the Azure CLI are Microsoft's; this plugin is not made, endorsed or
+supported by Microsoft. The Azure CLI is not bundled: the user installs it.
+
+What it reads is the user's data. The plugin shows it and keeps it in
+memory only; it writes nothing to disk and sends it nowhere.
+
+Recorded answers
+----------------
+src/fixtures/*.json are answers of the APIs above from a real Azure tenant,
+recorded on 10 December 2026 with scripts/capture.ts, with every name of a
+tenant, subscription, resource group and resource replaced by made-up ones
+(Contoso), every GUID replaced by a made-up one, long hexadecimal strings,
+IP addresses and page tokens blanked, and only the kinds of resources the
+plugin reads kept. They keep the shape of Azure's answers, not their
+content.
+
+The sample data of the gallery, the editor and docs/ (src/demo.ts) is made
+up: two invented environments with invented apps and alerts.
