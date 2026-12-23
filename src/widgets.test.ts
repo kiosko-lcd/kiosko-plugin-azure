@@ -128,3 +128,16 @@ test('status: the detail of each environment paints inside its box too', () => {
     }
   }
 });
+
+test('alerts: one alone fills the tile, its rule whole; apps on a wide bar go in columns', () => {
+  for (const size of [{ w: 440, h: 200 }, { w: 1890, h: 415 }, { w: 450, h: 430 }]) {
+    for (const locale of LOCALES) {
+      const r = renderWidget(alerts, { now: NOW, locale, size, sources: of() });
+      assert.ok(r.texts.includes('pre-web-cpu-high') && r.texts.includes('web · Platform'), `${size.w}×${size.h} ${locale}: ${all(r)}`);
+      assert.equal(r.outside, 0);
+    }
+  }
+  const bar = renderWidget(apps, { now: NOW, size: { w: 1890, h: 415 }, sources: of() });
+  assert.ok(bar.texts.some((x) => /^Running/.test(x)), 'with room for the details');
+  assert.equal(bar.texts.filter((x) => x === 'PRO' || x === 'PRE').length, 12, 'and every app');
+});

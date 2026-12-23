@@ -1,6 +1,6 @@
 {
   "name": "kiosko-plugin-azure",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Is everything all right in Azure? A traffic light per environment (production, pre-production…) that says so from across the room, with the one to three things that are wrong: a container app throwing 5xx errors or restarting, a revision that isn't healthy, fewer replicas than it should have, an application gateway with unhealthy backends, a Redis cache near its limit, a resource that Azure's Resource Health reports down, the Azure Monitor alerts that are firing, and your own URLs. Read only, with the Azure CLI's sign-in (az), no key to type; an alert on any panel when production goes red, and when it recovers.",
   "type": "module",
   "license": "MIT",

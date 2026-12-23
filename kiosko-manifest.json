@@ -9,7 +9,7 @@
     "zh-Hans": "Azure",
     "zh-Hant": "Azure"
   },
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": {
     "en": "Is everything all right in Azure? A traffic light per environment (production, pre-production…) that reads from across the room, with the one to three things that are wrong: a container app with 5xx errors or restarts, an unhealthy revision, missing replicas, an application gateway with backends down, a Redis cache near its limit, a resource Resource Health reports unavailable, Azure Monitor alerts firing and your own URLs. Read only, with the Azure CLI’s sign-in (az login), no key to type. And an alert on every screen when production goes down, and when it recovers.",
     "es": "¿Está todo bien en Azure? Un semáforo por entorno (producción, preproducción…) que se lee desde lejos, con las una a tres cosas que fallan: una container app con errores 5xx o reinicios, una revisión que no está sana, réplicas que faltan, un application gateway con backends caídos, una caché Redis al límite, un recurso que Resource Health da por no disponible, alertas de Azure Monitor disparadas y tus propias URL. Solo lectura, con la sesión de Azure CLI (az login), sin claves que escribir. Y un aviso en todas las pantallas cuando producción cae, y cuando se recupera.",

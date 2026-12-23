@@ -113,7 +113,8 @@ function paintCell(g: Graphics, ctx: Ctx, data: StatusData, env: EnvStatus, r: R
   const labelW = measure(g, ctx, env.label, labelSize, true);
   const wordW = measure(g, ctx, word, stateSize, true);
   const beside = labelW + stateSize * 0.7 + wordW <= head.w;
-  const lineSize = Math.max(8, Math.min(stateSize * 0.95, tall ? inner.w / 11 : head.w / 15, 26));
+  // In a tall cell the lines have what the lamp leaves: they grow into it.
+  const lineSize = Math.max(8, Math.min(stateSize * 0.95, tall ? inner.w / 11 : head.w / 15, 26), tall ? Math.min(inner.w / 15, (inner.h - d) / 5) : 0);
   // Lines that fit under the head (wide cell: in the text column; tall cell: under the lamp, the whole width).
   const headH = beside ? labelSize * 1.12 : labelSize * 1.05 + stateSize * 1.25;
   const body = tall ? { x: inner.x, y: inner.y + d + gap * 0.6, w: inner.w, h: inner.h - d - gap * 0.6 } : { x: head.x, y: head.y + headH, w: head.w, h: inner.h - headH };

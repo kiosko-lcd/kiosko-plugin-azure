@@ -108,12 +108,22 @@ export const apps = defineWidget({
       return;
     }
     const showEnv = new Set(rows.map((r) => r.env)).size > 1;
-    const plan = listLayout({ ...box, h: box.h - foot }, rows.length, ctx.options, {
-      sizes: { 'one-line': { min: 20, max: 42 }, detailed: { min: 38, max: 72 } },
-      auto: (b, n) => (b.h / n >= 46 && b.w >= 300 ? 'detailed' : 'one-line'),
-    });
-    plan.rows.forEach((row, i) => paintRow(g, ctx, rows[i]!, { ...row, h: plan.rowH }, plan.layout === 'detailed', plan.textSize, plan.detailSize, showEnv));
-    drawMore(g, ctx, plan, { indent: 0 });
+    const h = box.h - foot;
+    // On a wide bar, side by side: rows across all of it leave the numbers far from their app.
+    const cols = ctx.options.rows ? 1 : Math.max(1, Math.min(rows.length, Math.floor(box.w / 400), Math.round(box.w / (h * 1.6))));
+    const per = Math.ceil(rows.length / cols);
+    const gutter = cols > 1 ? h * 0.12 : 0;
+    const w = (box.w - gutter * (cols - 1)) / cols;
+    for (let k = 0; k < cols; k++) {
+      const list = rows.slice(k * per, (k + 1) * per);
+      const plan = listLayout({ x: box.x + k * (w + gutter), y: box.y, w, h }, list.length, ctx.options, {
+        sizes: { 'one-line': { min: 20, max: 42 }, detailed: { min: 38, max: 72 } },
+        auto: (b, n) => (b.h / (cols > 1 ? per : n) >= 46 && b.w >= 300 ? 'detailed' : 'one-line'),
+        minRows: cols > 1 ? per : 1,
+      });
+      plan.rows.forEach((row, i) => paintRow(g, ctx, list[i]!, { ...row, h: plan.rowH }, plan.layout === 'detailed', plan.textSize, plan.detailSize, showEnv));
+      drawMore(g, ctx, plan, { indent: 0 });
+    }
     if (note) text(g, ctx, note, box.x, box.y + box.h - small * 0.3, { size: small, color: c.warn, maxW: box.w });
   },
   demo: ({ now }) => ({ sources: { [STATUS]: demoStatus(now) } }),
